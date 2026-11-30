@@ -353,7 +353,7 @@
         <!-- Topic Pill -->
         <div class="flex items-center gap-2">
           <span id="combo-streak-pill" class="hidden px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold animate-pulse">
-            🔥 Combo x2 (+10 DMG)
+            🔥 Streak x2
           </span>
           <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-semibold">
             📚 <span id="topic-label">Boxes &amp; Showing Messages</span>
@@ -523,7 +523,7 @@
         </div>
       </div>
 
-      <!-- Indentation / Controls Guide Banner (Adapts for Stage 1 vs Stages 2-4) -->
+      <!-- Indentation / Controls Guide Banner (Adapts for Stage 1 vs Stages 2-4 vs Boss) -->
       <div id="indent-guide-bar" class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 bg-slate-950/70 px-3.5 py-2.5 rounded-xl border border-slate-800/90">
         <span>Use <strong class="text-white">▲ ▼</strong> (or drag) to reorder lines.</span>
         <span class="text-emerald-300 font-medium">✨ Stage 1 focuses on top-to-bottom order — indentation unlocks in Stage 2!</span>
@@ -594,11 +594,11 @@
         },
         attackPuzzles: [
           {
-            prompt: "Put the number 50 into a box labeled `damage`, then show `damage` on screen with `print()`!",
+            prompt: "Store 50 attack power in a variable and display it on screen to unleash a raw energy blast!",
             damage: 50,
             spellEmoji: "🔮",
-            execMeta: { kind: "var_print", boxLabel: "damage = 50", outputLabel: "50" },
-            hint: "Put `damage = 50` on line 1 first so the box exists before `print(damage)` tries to show it on line 2.",
+            execMeta: { kind: "var_print", stepLabels: ["damage = 50"], outputLabel: "50" },
+            hint: "Create the `damage` box with `50` inside first, then use `print(damage)` to display it.",
             lesson: "Computers read from top to bottom: `damage = 50` saved 50 inside the box first, so `print(damage)` knew what to show!",
             solution: [
               { text: "damage = 50", indent: 0 },
@@ -606,11 +606,11 @@
             ]
           },
           {
-            prompt: "Save `\"Fire\"` in `element`, glue `\"ball\"` onto it to make `spell`, then show `spell` on screen!",
+            prompt: "Forge a Fireball spell by combining the base element with \"ball\", then print the completed spell name!",
             damage: 50,
             spellEmoji: "🔥",
-            execMeta: { kind: "var_print", boxLabel: 'spell = "Fireball"', outputLabel: '"Fireball"' },
-            hint: "Create `element` on line 1, combine it into `spell` on line 2, and put `print(spell)` on line 3.",
+            execMeta: { kind: "var_print", stepLabels: ['element = "Fire"', 'spell = "Fireball"'], outputLabel: '"Fireball"' },
+            hint: "Store `\"Fire\"` in `element` first, join it with `\"ball\"` into `spell`, and finish with `print(spell)`.",
             lesson: "Using `+` between two words glues them together—turning `\"Fire\"` + `\"ball\"` into `\"Fireball\"`!",
             solution: [
               { text: 'element = "Fire"', indent: 0 },
@@ -619,11 +619,11 @@
             ]
           },
           {
-            prompt: "Save `20` in `base` and `30` in `bonus`, add them together into `total`, then show `total`!",
+            prompt: "Calculate your total strike power from a base hit and a critical bonus, then display the final sum!",
             damage: 50,
             spellEmoji: "⚡",
-            execMeta: { kind: "var_print", boxLabel: "total = 20 + 30 (50)", outputLabel: "50" },
-            hint: "Both `base` and `bonus` must be set up on lines 1 and 2 (in either order) before `total = base + bonus` can add them.",
+            execMeta: { kind: "var_print", dynamicAssign: true, boxLabel: "total = 20 + 30 (50)", outputLabel: "50" },
+            hint: "Both `base` and `bonus` must exist before `total = base + bonus` can add them, and `print(total)` comes last.",
             lesson: "Once numbers are saved in labeled boxes, you can add them together (`base + bonus`) just like a calculator—no matter which box you created first!",
             solution: [
               { text: "base = 20", indent: 0 },
@@ -645,9 +645,9 @@
           {
             enemyAttackName: "Acid Splash",
             enemyDamage: 25,
-            prompt: "Put `\"ON\"` into a box labeled `shield`, then show `shield` with `print()` to block the splash!",
-            execMeta: { kind: "var_print", boxLabel: 'shield = "ON"', outputLabel: 'SHIELD "ON"' },
-            hint: "Create `shield = \"ON\"` on line 1 first, then show it with `print(shield)` on line 2.",
+            prompt: "Activate your magic shield by setting it to \"ON\" and broadcasting its status on screen before the acid hits!",
+            execMeta: { kind: "var_print", stepLabels: ['shield = "ON"'], outputLabel: 'SHIELD "ON"' },
+            hint: "Set `shield = \"ON\"` first so the box exists before `print(shield)` displays it.",
             lesson: "Setting `shield = \"ON\"` first stores the word inside the box so `print(shield)` can display it.",
             solution: [
               { text: 'shield = "ON"', indent: 0 },
@@ -657,9 +657,9 @@
           {
             enemyAttackName: "Goo Slam",
             enemyDamage: 25,
-            prompt: "Save `30` in `armor`, add `10` to make `block`, then show `block` on screen!",
-            execMeta: { kind: "var_print", boxLabel: "block = 30 + 10 (40)", outputLabel: "ARMOR 40" },
-            hint: "Set `armor = 30` on line 1 so line 2 can calculate `armor + 10`.",
+            prompt: "Reinforce your base armor with +10 extra defense and print your total blocking strength!",
+            execMeta: { kind: "var_print", stepLabels: ["armor = 30", "block = 30 + 10 (40)"], outputLabel: "ARMOR 40" },
+            hint: "Define `armor` before calculating `block = armor + 10`, then display `block`.",
             lesson: "Creating `armor = 30` first lets the computer look up `30`, add `10`, and save `40` inside `block`.",
             solution: [
               { text: "armor = 30", indent: 0 },
@@ -670,9 +670,9 @@
           {
             enemyAttackName: "Toxic Spit",
             enemyDamage: 25,
-            prompt: "Save `\"Ice\"` in `ward`, glue `\" Shield\"` onto it to make `wall`, then show `wall`!",
-            execMeta: { kind: "var_print", boxLabel: 'wall = "Ice Shield"', outputLabel: '"Ice Shield"' },
-            hint: "Start with `ward = \"Ice\"`, then build `wall`, and finish with `print(wall)`.",
+            prompt: "Craft an Ice Shield barrier from your frost ward and display the barrier to block the spit!",
+            execMeta: { kind: "var_print", stepLabels: ['ward = "Ice"', 'wall = "Ice Shield"'], outputLabel: '"Ice Shield"' },
+            hint: "Start with `ward = \"Ice\"`, combine it into `wall`, and finish with `print(wall)`.",
             lesson: "Step-by-step from top to bottom: first save `\"Ice\"`, next combine it with `\" Shield\"`, and finally display the result.",
             solution: [
               { text: 'ward = "Ice"', indent: 0 },
@@ -704,11 +704,11 @@
         },
         attackPuzzles: [
           {
-            prompt: "Set `goblin_guard = False`. Check `if goblin_guard == False:`, then push `damage = 50` inward (`⇥`) underneath it!",
+            prompt: "The goblin dropped its guard! Check that its guard is down before charging 50 damage.",
             damage: 50,
             spellEmoji: "🗡️",
-            execMeta: { kind: "if_else", condText: "goblin_guard == False", checkIdx: 1, chosenIndices: [2], skippedIndices: [] },
-            hint: "Line 1 sets `goblin_guard = False`, line 2 asks `if goblin_guard == False:`, and line 3 pushes `damage = 50` inward (`····`).",
+            execMeta: { kind: "if_else", setupLabel: "goblin_guard = False", condText: "goblin_guard == False", checkIdx: 1, chosenIndices: [2], skippedIndices: [], actionLabel: "damage = 50" },
+            hint: "Record `goblin_guard = False` first, ask `if goblin_guard == False:`, and indent `damage = 50` underneath it.",
             lesson: "Because `goblin_guard` is indeed `False`, the computer runs the pushed-in step `damage = 50` underneath the colon `:`!",
             solution: [
               { text: "goblin_guard = False", indent: 0 },
@@ -717,11 +717,11 @@
             ]
           },
           {
-            prompt: "Set `mana = 40`. If `mana > 20:`, choose `spell = \"Lightning\"` (pushed in); `else:` choose `spell = \"Spark\"` (pushed in).",
+            prompt: "Choose the strongest spell your 40 mana can afford: cast Lightning if mana exceeds 20, otherwise fall back to Spark.",
             damage: 50,
             spellEmoji: "⚡",
-            execMeta: { kind: "if_else", condText: "mana > 20 (40 > 20)", checkIdx: 1, chosenIndices: [2], skippedIndices: [3, 4] },
-            hint: "Keep `if mana > 20:` and `else:` at the left edge, and push each `spell = ...` line inward (`····`) beneath its header.",
+            execMeta: { kind: "if_else", setupLabel: "mana = 40", condText: "mana > 20 (40 > 20)", checkIdx: 1, chosenIndices: [2], skippedIndices: [3, 4], actionLabel: 'spell = "Lightning"' },
+            hint: "Set `mana = 40`, place `spell = \"Lightning\"` indented inside the `if` branch, and indent `spell = \"Spark\"` inside `else:`.",
             lesson: "Since `40` is greater than `20`, the computer picks the `if` choice (`\"Lightning\"`) and skips the `else:` choice!",
             solution: [
               { text: "mana = 40", indent: 0 },
@@ -732,11 +732,11 @@
             ]
           },
           {
-            prompt: "Set `weakness = \"Fire\"`. If `weakness == \"Fire\":`, push BOTH `crit = 50` and `print(crit)` inward underneath it!",
+            prompt: "Exploit the goblin's Fire weakness! When its weakness matches Fire, set critical damage to 50 and display it.",
             damage: 50,
             spellEmoji: "🔥",
-            execMeta: { kind: "if_else", condText: 'weakness == "Fire"', checkIdx: 1, chosenIndices: [2, 3], skippedIndices: [] },
-            hint: "Both `crit = 50` and `print(crit)` happen when the answer is Yes, so push both inward (`····`) under the `if` line.",
+            execMeta: { kind: "if_else", setupLabel: 'weakness = "Fire"', condText: 'weakness == "Fire"', checkIdx: 1, chosenIndices: [2, 3], skippedIndices: [], actionLabel: "crit = 50 ➔ print(50)" },
+            hint: "Both `crit = 50` and `print(crit)` belong inside the `if` block, so indent both lines under `if weakness == \"Fire\":`.",
             lesson: "You can group multiple steps under one `if` choice simply by pushing all of them inward by the same amount!",
             solution: [
               { text: 'weakness = "Fire"', indent: 0 },
@@ -750,9 +750,9 @@
           {
             enemyAttackName: "Dagger Ambush",
             enemyDamage: 25,
-            prompt: "Set `incoming = True`. Ask `if incoming == True:`, then push `raise_shield()` inward (`⇥`) to block!",
-            execMeta: { kind: "if_else", condText: "incoming == True", checkIdx: 1, chosenIndices: [2], skippedIndices: [] },
-            hint: "Set `incoming = True` on line 1, ask `if incoming == True:` on line 2, and push `raise_shield()` inward (`····`) on line 3.",
+            prompt: "Detect the ambush! Raise your shield only when an incoming attack is confirmed.",
+            execMeta: { kind: "if_else", setupLabel: "incoming = True", condText: "incoming == True", checkIdx: 1, chosenIndices: [2], skippedIndices: [], actionLabel: "raise_shield()" },
+            hint: "Set `incoming = True`, check `if incoming == True:`, and indent `raise_shield()` beneath the colon.",
             lesson: "Because `incoming` is `True`, Python runs the indented `raise_shield()` step right under the `if` condition!",
             solution: [
               { text: "incoming = True", indent: 0 },
@@ -763,9 +763,9 @@
           {
             enemyAttackName: "Poison Dart",
             enemyDamage: 25,
-            prompt: "Set `hp = 30`. If `hp < 50:`, choose `cast_barrier()` (pushed in); `else:` choose `dodge()` (pushed in).",
-            execMeta: { kind: "if_else", condText: "hp < 50 (30 < 50)", checkIdx: 1, chosenIndices: [2], skippedIndices: [3, 4] },
-            hint: "Put `hp = 30` first, then `if hp < 50:` with `cast_barrier()` indented beneath it, followed by `else:` with `dodge()` indented beneath it.",
+            prompt: "Low health protocol! At 30 HP, cast a protective barrier if health is below 50; otherwise dodge the dart.",
+            execMeta: { kind: "if_else", setupLabel: "hp = 30", condText: "hp < 50 (30 < 50)", checkIdx: 1, chosenIndices: [2], skippedIndices: [3, 4], actionLabel: "cast_barrier()" },
+            hint: "Record `hp = 30` first, indent `cast_barrier()` under `if hp < 50:`, and indent `dodge()` under `else:`.",
             lesson: "Since `30` is smaller than `50`, Python takes the `if` branch (`cast_barrier()`) and skips `else:`!",
             solution: [
               { text: "hp = 30", indent: 0 },
@@ -778,9 +778,9 @@
           {
             enemyAttackName: "Shadow Strike",
             enemyDamage: 25,
-            prompt: "Set `danger = \"High\"`. If `danger == \"High\":`, push BOTH `ward = 40` and `block(ward)` inward underneath it!",
-            execMeta: { kind: "if_else", condText: 'danger == "High"', checkIdx: 1, chosenIndices: [2, 3], skippedIndices: [] },
-            hint: "Keep `danger = \"High\"` and `if danger == \"High\":` at the left edge, and push both `ward = 40` and `block(ward)` inward (`····`).",
+            prompt: "Respond to a High-danger shadow strike by preparing a 40-point ward and blocking with it.",
+            execMeta: { kind: "if_else", setupLabel: 'danger = "High"', condText: 'danger == "High"', checkIdx: 1, chosenIndices: [2, 3], skippedIndices: [], actionLabel: "ward = 40 ➔ block(40)" },
+            hint: "Set `danger = \"High\"`, check `if danger == \"High\":`, and indent both `ward = 40` and `block(ward)` beneath it.",
             lesson: "Indenting both lines by 4 spaces (`····`) makes them both run together when `danger == \"High\"` is true!",
             solution: [
               { text: 'danger = "High"', indent: 0 },
@@ -813,11 +813,11 @@
         },
         attackPuzzles: [
           {
-            prompt: "Use `for i in range(3):` to repeat `fire_bolt(20)` 3 times (push `fire_bolt(20)` inward `⇥`)!",
+            prompt: "Unleash a triple-bolt barrage that fires a 20-damage bolt three times in a row!",
             damage: 60,
             spellEmoji: "☄️",
-            execMeta: { kind: "loop", count: 3, headerIdx: 0, bodyIdx: 1, damageSplits: [20, 20, 20] },
-            hint: "Put `for i in range(3):` on line 1 at the left edge, and push `fire_bolt(20)` inward (`····`) on line 2.",
+            execMeta: { kind: "loop_action", count: 3, headerIdx: 0, bodyIdx: 1, damageSplits: [20, 20, 20] },
+            hint: "Use `for i in range(3):` as the loop header and indent `fire_bolt(20)` underneath it so it repeats 3 times.",
             lesson: "`for i in range(3):` repeats the indented `fire_bolt(20)` line 3 times for 60 total damage!",
             solution: [
               { text: "for i in range(3):", indent: 0 },
@@ -825,11 +825,19 @@
             ]
           },
           {
-            prompt: "Set `hits = 0`. Loop `while hits < 2:` and push `hits += 1` inward (`····`), then put `fire_laser(50)` at the left edge after!",
+            prompt: "Charge your laser by counting up from 0 until you reach 2 hits, then fire the 50-damage beam once charging completes!",
             damage: 50,
             spellEmoji: "🔦",
-            execMeta: { kind: "loop", count: 2, headerIdx: 1, bodyIdx: 2, postIdx: 3, damageSplits: [25, 25] },
-            hint: "Start with `hits = 0`, then `while hits < 2:` with `hits += 1` indented (`····`), and finish with `fire_laser(50)` at 0 indents.",
+            execMeta: {
+              kind: "loop_accumulate",
+              setupLabel: "hits = 0",
+              iterLabels: ["hits = 1", "hits = 2"],
+              headerIdx: 1,
+              bodyIdx: 2,
+              postIdx: 3,
+              postLabel: "fire_laser(50)"
+            },
+            hint: "Initialize `hits = 0`, indent `hits += 1` inside `while hits < 2:`, and keep `fire_laser(50)` unindented at the end so it fires once after the loop.",
             lesson: "The `while` loop counts `hits` up from 0 to 2, and once the loop ends, `fire_laser(50)` fires at the left edge!",
             solution: [
               { text: "hits = 0", indent: 0 },
@@ -839,11 +847,19 @@
             ]
           },
           {
-            prompt: "Set `power = 10`. Loop `for i in range(4):` and push `power += 10` inward (`····`), then `print(power)` at the left edge!",
+            prompt: "Start with 10 power, amplify it by +10 four times in a loop, and display the final power total to strike!",
             damage: 50,
             spellEmoji: "🌋",
-            execMeta: { kind: "loop", count: 4, headerIdx: 1, bodyIdx: 2, postIdx: 3, damageSplits: [12, 13, 12, 13] },
-            hint: "Set `power = 10` first, repeat `power += 10` inside `for i in range(4):`, and keep `print(power)` at 0 indents at the bottom.",
+            execMeta: {
+              kind: "loop_accumulate",
+              setupLabel: "power = 10",
+              iterLabels: ["power = 20", "power = 30", "power = 40", "power = 50"],
+              headerIdx: 1,
+              bodyIdx: 2,
+              postIdx: 3,
+              postLabel: "print(power) ➔ 50"
+            },
+            hint: "Set `power = 10` first, repeat `power += 10` inside `for i in range(4):`, and place `print(power)` unindented at the bottom.",
             lesson: "Adding 10 inside a 4-step loop builds `power` up to 50 before `print(power)` unleashes it!",
             solution: [
               { text: "power = 10", indent: 0 },
@@ -857,9 +873,9 @@
           {
             enemyAttackName: "Boulder Barrage",
             enemyDamage: 30,
-            prompt: "Use `for i in range(3):` to repeat `pulse_shield()` 3 times (push `pulse_shield()` inward `⇥`)!",
-            execMeta: { kind: "loop", count: 3, headerIdx: 0, bodyIdx: 1 },
-            hint: "Put `for i in range(3):` on line 1, and push `pulse_shield()` inward (`····`) on line 2.",
+            prompt: "Deflect all three incoming boulders by pulsing your energy shield three times!",
+            execMeta: { kind: "loop_action", count: 3, headerIdx: 0, bodyIdx: 1 },
+            hint: "Place `for i in range(3):` at the left edge and indent `pulse_shield()` underneath it.",
             lesson: "Repeating `pulse_shield()` 3 times deflects all three incoming boulders!",
             solution: [
               { text: "for i in range(3):", indent: 0 },
@@ -869,9 +885,17 @@
           {
             enemyAttackName: "Earthquake Slam",
             enemyDamage: 30,
-            prompt: "Set `layers = 0`. Loop `while layers < 3:` (push `layers += 1` inward), then call `activate_dome()` at the left edge after!",
-            execMeta: { kind: "loop", count: 3, headerIdx: 1, bodyIdx: 2, postIdx: 3 },
-            hint: "Set `layers = 0` first, loop `while layers < 3:` with `layers += 1` indented (`····`), and keep `activate_dome()` at 0 indents.",
+            prompt: "Build up 3 shield layers one by one in a loop, then activate your protective dome once all layers are ready!",
+            execMeta: {
+              kind: "loop_accumulate",
+              setupLabel: "layers = 0",
+              iterLabels: ["layers = 1", "layers = 2", "layers = 3"],
+              headerIdx: 1,
+              bodyIdx: 2,
+              postIdx: 3,
+              postLabel: "activate_dome()"
+            },
+            hint: "Start with `layers = 0`, indent `layers += 1` inside `while layers < 3:`, and keep `activate_dome()` unindented after the loop.",
             lesson: "Once `while layers < 3:` finishes charging all 3 layers, `activate_dome()` seals the barrier!",
             solution: [
               { text: "layers = 0", indent: 0 },
@@ -883,9 +907,17 @@
           {
             enemyAttackName: "Magma Wave",
             enemyDamage: 30,
-            prompt: "Set `ward = 10`. Loop `for i in range(3):` (push `ward += 10` inward), then call `block(ward)` at the left edge!",
-            execMeta: { kind: "loop", count: 3, headerIdx: 1, bodyIdx: 2, postIdx: 3 },
-            hint: "Start with `ward = 10`, indent `ward += 10` inside `for i in range(3):`, and put `block(ward)` at 0 indents at the bottom.",
+            prompt: "Start with a 10-point ward, strengthen it by +10 across 3 loop cycles, then block the magma wave!",
+            execMeta: {
+              kind: "loop_accumulate",
+              setupLabel: "ward = 10",
+              iterLabels: ["ward = 20", "ward = 30", "ward = 40"],
+              headerIdx: 1,
+              bodyIdx: 2,
+              postIdx: 3,
+              postLabel: "block(40)"
+            },
+            hint: "Set `ward = 10`, indent `ward += 10` under `for i in range(3):`, and put `block(ward)` unindented at the end.",
             lesson: "Building `ward` up across 3 loop repeats powers up `block(ward)` to 40!",
             solution: [
               { text: "ward = 10", indent: 0 },
@@ -918,11 +950,11 @@
         },
         attackPuzzles: [
           {
-            prompt: "Define `def dragon_slayer():` on line 1, push `return 50` inward (`····`), then trigger it with `cast(dragon_slayer())` at the left edge!",
+            prompt: "Package a 50-damage Dragon Slayer spell inside a reusable function, then cast it!",
             damage: 50,
             spellEmoji: "🐉",
-            execMeta: { kind: "function", fnName: "dragon_slayer()", defIndices: [0, 1], callIdx: 2 },
-            hint: "Define `def dragon_slayer():` first, indent `return 50` (`····`) inside it, and call `cast(dragon_slayer())` at 0 indents on line 3.",
+            execMeta: { kind: "function", fnName: "dragon_slayer()", headerIdx: 0, bodyIndices: [1], callIdx: 2, returnLabel: "50" },
+            hint: "Define `def dragon_slayer():` with `return 50` indented inside it, then call `cast(dragon_slayer())` at the left edge below.",
             lesson: "Defining `def dragon_slayer():` first saves the blueprint so `cast(dragon_slayer())` can trigger it!",
             solution: [
               { text: "def dragon_slayer():", indent: 0 },
@@ -931,11 +963,11 @@
             ]
           },
           {
-            prompt: "Define `def twin_strike():`, push `dmg = 25 + 25` and `return dmg` inward (`····`), then call `cast(twin_strike())` at the left edge!",
+            prompt: "Create a Twin Strike function that sums two 25-damage hits, returns the total, and casts it!",
             damage: 50,
             spellEmoji: "⚔️",
-            execMeta: { kind: "function", fnName: "twin_strike()", defIndices: [0, 1, 2], callIdx: 3 },
-            hint: "Both `dmg = 25 + 25` and `return dmg` belong inside `def twin_strike():` (`····`), and `cast(twin_strike())` goes at 0 indents at the bottom.",
+            execMeta: { kind: "function", fnName: "twin_strike()", headerIdx: 0, bodyIndices: [1, 2], callIdx: 3, returnLabel: "dmg = 50" },
+            hint: "Indent both `dmg = 25 + 25` and `return dmg` inside `def twin_strike():`, then call `cast(twin_strike())` after.",
             lesson: "Inside `twin_strike()`, Python adds `25 + 25` first and then `return dmg` sends `50` out to `cast()`!",
             solution: [
               { text: "def twin_strike():", indent: 0 },
@@ -945,11 +977,11 @@
             ]
           },
           {
-            prompt: "Define `def amplify(x):`, push `return x * 2` inward (`····`), then call `cast(amplify(25))` at the left edge!",
+            prompt: "Build an amplifier function that doubles whatever number is passed in, then cast it with 25!",
             damage: 50,
             spellEmoji: "🌟",
-            execMeta: { kind: "function", fnName: "amplify(25)", defIndices: [0, 1], callIdx: 2 },
-            hint: "Define `def amplify(x):` on line 1, indent `return x * 2` on line 2, and call `cast(amplify(25))` on line 3.",
+            execMeta: { kind: "function", fnName: "amplify(25)", headerIdx: 0, bodyIndices: [1], callIdx: 2, returnLabel: "25 * 2 = 50" },
+            hint: "Define `def amplify(x):` with `return x * 2` indented inside, then call `cast(amplify(25))` at the bottom.",
             lesson: "Passing `25` into `amplify(x)` doubles it (`25 * 2 = 50`) and returns `50` to unleash the attack!",
             solution: [
               { text: "def amplify(x):", indent: 0 },
@@ -962,9 +994,9 @@
           {
             enemyAttackName: "Dragon Breath",
             enemyDamage: 30,
-            prompt: "Define `def aegis():`, push `return 40` inward (`····`), then activate it with `defend(aegis())` at the left edge!",
-            execMeta: { kind: "function", fnName: "aegis()", defIndices: [0, 1], callIdx: 2 },
-            hint: "Define `def aegis():` first, indent `return 40` (`····`), and put `defend(aegis())` at 0 indents on line 3.",
+            prompt: "Create a reusable Aegis function that returns 40 shield power, then trigger it to block the Dragon Breath!",
+            execMeta: { kind: "function", fnName: "aegis()", headerIdx: 0, bodyIndices: [1], callIdx: 2, returnLabel: "40" },
+            hint: "Define `def aegis():` with `return 40` indented inside it, then call `defend(aegis())` below.",
             lesson: "`defend(aegis())` calls your `aegis()` shortcut, which returns `40` shield power to block the Dragon Breath!",
             solution: [
               { text: "def aegis():", indent: 0 },
@@ -975,9 +1007,9 @@
           {
             enemyAttackName: "Tail Meteor",
             enemyDamage: 30,
-            prompt: "Define `def mirror_ward():`, push `guard = 20 + 20` and `return guard` inward (`····`), then call `defend(mirror_ward())`!",
-            execMeta: { kind: "function", fnName: "mirror_ward()", defIndices: [0, 1, 2], callIdx: 3 },
-            hint: "Indent both `guard = 20 + 20` and `return guard` (`····`) inside `def mirror_ward():`, and keep `defend(mirror_ward())` at 0 indents.",
+            prompt: "Package a Mirror Ward function that combines two 20-point guards, returns the total, and defends with it!",
+            execMeta: { kind: "function", fnName: "mirror_ward()", headerIdx: 0, bodyIndices: [1, 2], callIdx: 3, returnLabel: "guard = 40" },
+            hint: "Indent both `guard = 20 + 20` and `return guard` inside `def mirror_ward():`, then call `defend(mirror_ward())`.",
             lesson: "Packaging `guard = 20 + 20` and `return guard` inside `mirror_ward()` creates a clean, reusable shield spell!",
             solution: [
               { text: "def mirror_ward():", indent: 0 },
@@ -989,9 +1021,9 @@
           {
             enemyAttackName: "Inferno Roar",
             enemyDamage: 30,
-            prompt: "Define `def boost_shield(s):`, push `return s + 15` inward (`····`), then call `defend(boost_shield(25))` at the left edge!",
-            execMeta: { kind: "function", fnName: "boost_shield(25)", defIndices: [0, 1], callIdx: 2 },
-            hint: "Define `def boost_shield(s):` on line 1, indent `return s + 15` on line 2, and call `defend(boost_shield(25))` on line 3.",
+            prompt: "Write a shield-boosting function that adds +15 to any base shield, then defend with a base of 25!",
+            execMeta: { kind: "function", fnName: "boost_shield(25)", headerIdx: 0, bodyIndices: [1], callIdx: 2, returnLabel: "25 + 15 = 40" },
+            hint: "Define `def boost_shield(s):` with `return s + 15` indented inside, then call `defend(boost_shield(25))` at the end.",
             lesson: "Calling `boost_shield(25)` adds `15` to `25` and returns `40` shield strength to block the roar!",
             solution: [
               { text: "def boost_shield(s):", indent: 0 },
@@ -1030,19 +1062,22 @@
       },
       attackPuzzles: [
         {
-          prompt: "Set `charge = 10`, loop `for i in range(3):` (`charge += 15`), then check `if charge > 50:` to `fire_omega(charge)`!",
+          prompt: "Combine a loop and condition: start at 10 charge, boost by +15 three times, and fire Omega only if charge exceeds 50!",
           damage: 55,
           spellEmoji: "☄️",
           execMeta: {
             kind: "combo",
-            hits: 3,
+            hits: 1,
             steps: [
-              { icon: "📦", label: "Box Set", value: "charge = 10", color: "amber", indices: [0] },
-              { icon: "🔁", label: "Loop x3", value: "charge ➔ 55", color: "cyan", indices: [1, 2] },
-              { icon: "🔍", label: "Check", value: "55 > 50 ➔ TRUE!", color: "emerald", indices: [3, 4] }
+              { icon: "📦", label: "Initial Charge", value: "charge = 10", color: "amber", indices: [0] },
+              { icon: "🔁", label: "Loop Cycle 1/3", value: "charge = 25", color: "cyan", indices: [1, 2] },
+              { icon: "🔁", label: "Loop Cycle 2/3", value: "charge = 40", color: "cyan", indices: [1, 2] },
+              { icon: "🔁", label: "Loop Cycle 3/3", value: "charge = 55", color: "cyan", indices: [1, 2] },
+              { icon: "🔍", label: "Condition Check", value: "55 > 50 ➔ TRUE!", color: "emerald", indices: [3] },
+              { icon: "⚡", label: "Firing Finisher", value: "fire_omega(55)", color: "amber", indices: [4] }
             ]
           },
-          hint: "Start with `charge = 10`, indent `charge += 15` under `for i in range(3):`, then return to 0 indents for `if charge > 50:` with `fire_omega(charge)` indented beneath it.",
+          hint: "Set `charge = 10`, indent `charge += 15` inside `for i in range(3):`, then place `if charge > 50:` at the left edge with `fire_omega(charge)` indented beneath it.",
           lesson: "You combined variables, a `for` loop accumulator, and an `if` guard in one multi-stage attack!",
           solution: [
             { text: "charge = 10", indent: 0 },
@@ -1053,19 +1088,20 @@
           ]
         },
         {
-          prompt: "Define `def crit_spell(dmg):` (indent 0), put `if dmg >= 30:` inside it (indent 1), `return dmg * 2` inside that (indent 2), then `cast(crit_spell(30))` (indent 0)!",
+          prompt: "Create a critical-hit function that doubles damage only when incoming power is at least 30, then cast it with 30!",
           damage: 60,
           spellEmoji: "⚡",
           execMeta: {
             kind: "combo",
-            hits: 2,
+            hits: 1,
             steps: [
-              { icon: "📜", label: "Blueprint", value: "def crit_spell(dmg)", color: "purple", indices: [0, 1, 2] },
-              { icon: "🔍", label: "Nested Check", value: "30 >= 30 ➔ 60 DMG!", color: "emerald", indices: [1, 2] },
-              { icon: "🚀", label: "Triggered", value: "cast(crit_spell(30))", color: "cyan", indices: [3] }
+              { icon: "📜", label: "Function Defined", value: "def crit_spell(dmg)", color: "purple", indices: [0] },
+              { icon: "📞", label: "Calling Function", value: "cast(crit_spell(30))", color: "cyan", indices: [3] },
+              { icon: "🔍", label: "Nested Condition", value: "30 >= 30 ➔ TRUE!", color: "emerald", indices: [1] },
+              { icon: "↩️", label: "Returned Damage", value: "30 * 2 = 60", color: "amber", indices: [2, 3] }
             ]
           },
-          hint: "Each colon pushes inward by 1 level: `def` is 0 indents, `if` is 1 indent (`····`), `return` is 2 indents (`········`), and `cast(...)` is back at 0 indents.",
+          hint: "Nest `if dmg >= 30:` at 1 indent inside `def crit_spell(dmg):`, put `return dmg * 2` at 2 indents, and call `cast(crit_spell(30))` at 0 indents.",
           lesson: "2-level nested indentation (`········`) lets a `def` shortcut make smart `if` decisions before returning its damage!",
           solution: [
             { text: "def crit_spell(dmg):", indent: 0 },
@@ -1075,18 +1111,20 @@
           ]
         },
         {
-          prompt: "Define `def volley():` (indent 0), `total = 0` & `for i in range(3):` (indent 1), `total += 20` (indent 2), `return total` (indent 1), then `cast(volley())` (indent 0)!",
+          prompt: "Build a volley function that uses a loop to sum three 20-damage shots before returning the total, then cast it!",
           damage: 60,
           spellEmoji: "🌋",
           execMeta: {
             kind: "combo",
-            hits: 3,
+            hits: 1,
             steps: [
-              { icon: "📜", label: "Function + Loop", value: "volley() x3", color: "purple", indices: [0, 1, 2, 3, 4] },
-              { icon: "🚀", label: "Unleashed", value: "cast(volley()) ➔ 60!", color: "amber", indices: [5] }
+              { icon: "📜", label: "Function Defined", value: "def volley()", color: "purple", indices: [0] },
+              { icon: "📞", label: "Calling Function", value: "cast(volley())", color: "cyan", indices: [5] },
+              { icon: "🔁", label: "Loop x3 Inside Def", value: "total: 20 ➔ 40 ➔ 60", color: "amber", indices: [1, 2, 3] },
+              { icon: "↩️", label: "Returned Volley", value: "return 60", color: "emerald", indices: [4, 5] }
             ]
           },
-          hint: "Inside `def volley():` (indent 1): set `total = 0`, write `for i in range(3):`, indent `total += 20` to level 2 (`········`), return to level 1 (`····`) for `return total`, and call `cast(volley())` at level 0.",
+          hint: "Inside `def volley():` (1 indent), initialize `total = 0`, loop `for i in range(3):` with `total += 20` at 2 indents, then return `total` at 1 indent before calling `cast(volley())`.",
           lesson: "Putting `return total` at 1 indent (`····`) waits until the 2-indented `for` loop finishes all 3 repeats before returning 60!",
           solution: [
             { text: "def volley():", indent: 0 },
@@ -1098,18 +1136,19 @@
           ]
         },
         {
-          prompt: "Set `boss_hp = 50`. If `boss_hp <= 50:`, call `overload()` (indent 1); `else:` call `poke()` (indent 1) to finish Overlord Py-Omega!",
+          prompt: "Scan the boss at 50 HP: trigger overload if its HP is 50 or less, otherwise use poke!",
           damage: 65,
           spellEmoji: "👑",
           execMeta: {
             kind: "combo",
-            hits: 2,
+            hits: 1,
             steps: [
-              { icon: "📦", label: "Scan Boss", value: "boss_hp = 50", color: "amber", indices: [0] },
-              { icon: "⚡", label: "Finisher", value: "overload() ACTIVE!", color: "cyan", indices: [1, 2] }
+              { icon: "📦", label: "Scan Boss HP", value: "boss_hp = 50", color: "amber", indices: [0] },
+              { icon: "🔍", label: "Condition Check", value: "50 <= 50 ➔ TRUE!", color: "emerald", indices: [1] },
+              { icon: "⚡", label: "Chosen Branch", value: "overload() ACTIVE!", color: "cyan", indices: [2], skippedIndices: [3, 4] }
             ]
           },
-          hint: "Put `boss_hp = 50` on line 1, `if boss_hp <= 50:` with `overload()` indented beneath it, and `else:` with `poke()` indented beneath it.",
+          hint: "Record `boss_hp = 50`, indent `overload()` inside `if boss_hp <= 50:`, and indent `poke()` inside `else:`.",
           lesson: "Combining state tracking with an `if / else` finisher lets your spell adapt dynamically to the enemy's HP!",
           solution: [
             { text: "boss_hp = 50", indent: 0 },
@@ -1124,17 +1163,18 @@
         {
           enemyAttackName: "Omega Singularity",
           enemyDamage: 35,
-          prompt: "Set `shield = 10`, loop `for i in range(3):` (`shield += 15`), then check `if shield >= 50:` to `full_block(shield)`!",
+          prompt: "Reinforce a 10-point shield by +15 across 3 loop cycles, then trigger full_block if the shield reaches at least 50!",
           execMeta: {
             kind: "combo",
-            hits: 3,
+            hits: 1,
             steps: [
               { icon: "📦", label: "Base Ward", value: "shield = 10", color: "amber", indices: [0] },
-              { icon: "🔁", label: "Reinforce x3", value: "shield ➔ 55", color: "cyan", indices: [1, 2] },
-              { icon: "🛡️", label: "Verified", value: "55 >= 50 ➔ BLOCKED!", color: "emerald", indices: [3, 4] }
+              { icon: "🔁", label: "Reinforcing x3", value: "shield: 25 ➔ 40 ➔ 55", color: "cyan", indices: [1, 2] },
+              { icon: "🔍", label: "Threshold Check", value: "55 >= 50 ➔ TRUE!", color: "emerald", indices: [3] },
+              { icon: "🛡️", label: "Barrier Raised", value: "full_block(55)", color: "cyan", indices: [4] }
             ]
           },
-          hint: "Set `shield = 10`, indent `shield += 15` inside `for i in range(3):`, then put `if shield >= 50:` at 0 indents with `full_block(shield)` indented beneath it.",
+          hint: "Set `shield = 10`, indent `shield += 15` inside `for i in range(3):`, then check `if shield >= 50:` with `full_block(shield)` indented beneath it.",
           lesson: "Reinforcing `shield` inside a loop and verifying its strength with `if` blocks even an Omega Singularity!",
           solution: [
             { text: "shield = 10", indent: 0 },
@@ -1147,16 +1187,18 @@
         {
           enemyAttackName: "Binary Nova",
           enemyDamage: 35,
-          prompt: "Define `def auto_ward(threat):` (indent 0), `if threat == \"MAX\":` (indent 1), `return 100` (indent 2), then `defend(auto_ward(\"MAX\"))` (indent 0)!",
+          prompt: "Write a smart ward function that returns 100 barrier strength when threat is \"MAX\", then defend against a MAX threat!",
           execMeta: {
             kind: "combo",
             hits: 1,
             steps: [
-              { icon: "📜", label: "Smart Ward", value: "def auto_ward(threat)", color: "purple", indices: [0, 1, 2] },
-              { icon: "🛡️", label: "Max Barrier", value: "100 WARD ACTIVE!", color: "cyan", indices: [3] }
+              { icon: "📜", label: "Function Defined", value: "def auto_ward(threat)", color: "purple", indices: [0] },
+              { icon: "📞", label: "Calling Function", value: 'defend(auto_ward("MAX"))', color: "cyan", indices: [3] },
+              { icon: "🔍", label: "Threat Scan", value: 'threat == "MAX" ➔ TRUE!', color: "emerald", indices: [1] },
+              { icon: "🛡️", label: "Max Barrier", value: "Returned 100 Ward", color: "amber", indices: [2, 3] }
             ]
           },
-          hint: "`def` is 0 indents, `if` is 1 indent (`····`), `return 100` is 2 indents (`········`), and `defend(...)` is back at 0 indents.",
+          hint: "Nest `if threat == \"MAX\":` at 1 indent inside `def auto_ward(threat):`, place `return 100` at 2 indents, and call `defend(auto_ward(\"MAX\"))` at 0 indents.",
           lesson: "Nesting an `if` inside `def auto_ward()` lets your shield automatically scale up when threat is `\"MAX\"`!",
           solution: [
             { text: "def auto_ward(threat):", indent: 0 },
@@ -1168,16 +1210,18 @@
         {
           enemyAttackName: "Null Storm",
           enemyDamage: 35,
-          prompt: "Define `def multi_ward():` (indent 0), `layers = 0` & `while layers < 3:` (indent 1), `layers += 1` (indent 2), `return layers` (indent 1), then `defend(multi_ward())` (indent 0)!",
+          prompt: "Package a while-loop inside a function to stack 3 shield layers, return the layer count, and activate your defense!",
           execMeta: {
             kind: "combo",
-            hits: 3,
+            hits: 1,
             steps: [
-              { icon: "📜", label: "While Shortcut", value: "multi_ward()", color: "purple", indices: [0, 1, 2, 3, 4] },
-              { icon: "🛡️", label: "3 Layers", value: "defend(multi_ward())", color: "emerald", indices: [5] }
+              { icon: "📜", label: "Function Defined", value: "def multi_ward()", color: "purple", indices: [0] },
+              { icon: "📞", label: "Calling Function", value: "defend(multi_ward())", color: "cyan", indices: [5] },
+              { icon: "🔁", label: "While Loop x3", value: "layers: 1 ➔ 2 ➔ 3", color: "amber", indices: [1, 2, 3] },
+              { icon: "🛡️", label: "3 Layers Ready", value: "return 3 ➔ Shield UP!", color: "emerald", indices: [4, 5] }
             ]
           },
-          hint: "Inside `def multi_ward():` (indent 1): `layers = 0`, `while layers < 3:`, indent `layers += 1` to level 2 (`········`), return to level 1 (`····`) for `return layers`, and call `defend(multi_ward())` at 0 indents.",
+          hint: "Inside `def multi_ward():` (1 indent), initialize `layers = 0`, loop `while layers < 3:` with `layers += 1` at 2 indents, then return `layers` at 1 indent before calling `defend(multi_ward())`.",
           lesson: "Wrapping a `while` loop inside `def multi_ward()` cleanly packages multi-layer shielding into a single call!",
           solution: [
             { text: "def multi_ward():", indent: 0 },
@@ -1191,16 +1235,17 @@
         {
           enemyAttackName: "System Crash",
           enemyDamage: 35,
-          prompt: "Set `alert = True`. If `alert == True:`, push BOTH `power = 80` and `omni_shield(power)` inward (`····`)!",
+          prompt: "When an alert is True, configure an 80-power omni-shield and activate it to survive the System Crash!",
           execMeta: {
             kind: "combo",
-            hits: 2,
+            hits: 1,
             steps: [
-              { icon: "🔍", label: "Alert Check", value: "alert == True", color: "amber", indices: [0, 1] },
-              { icon: "🛡️", label: "Omni-Shield", value: "power = 80 ACTIVE!", color: "cyan", indices: [2, 3] }
+              { icon: "📦", label: "Alert Flag", value: "alert = True", color: "amber", indices: [0] },
+              { icon: "🔍", label: "Condition Check", value: "alert == True ➔ TRUE!", color: "emerald", indices: [1] },
+              { icon: "🛡️", label: "Omni-Shield Active", value: "power = 80 ➔ omni_shield(80)", color: "cyan", indices: [2, 3] }
             ]
           },
-          hint: "Keep `alert = True` and `if alert == True:` at 0 indents, and push both `power = 80` and `omni_shield(power)` inward (`····`).",
+          hint: "Set `alert = True`, check `if alert == True:`, and indent both `power = 80` and `omni_shield(power)` beneath it.",
           lesson: "Grouping multiple steps inside an `if` block powers up and triggers `omni_shield(80)` in one clean response!",
           solution: [
             { text: "alert = True", indent: 0 },
@@ -1265,40 +1310,45 @@
     }
 
     function getComboBonusDamage() {
-      return state.comboStreak >= 2 ? 10 : 0;
+      return state.isBossMode && state.comboStreak >= 2 ? 10 : 0;
     }
 
     const el = {
       titleScreen: document.getElementById("title-screen"),
-      gameHeader: document.getElementById("game-header"),
-      mainGame: document.getElementById("main-game"),
       startGameBtn: document.getElementById("start-game-btn"),
       titleBossBtn: document.getElementById("title-boss-btn"),
       titleSettingsBtn: document.getElementById("title-settings-btn"),
-      stageIndicator: document.getElementById("stage-indicator"),
-      lessonGuideBtn: document.getElementById("lesson-guide-btn"),
-      curriculumBtn: document.getElementById("curriculum-btn"),
-      soundToggleBtn: document.getElementById("sound-toggle-btn"),
-      soundIcon: document.getElementById("sound-icon"),
-      settingsBtn: document.getElementById("settings-btn"),
+      gameHeader: document.getElementById("game-header"),
+      mainGame: document.getElementById("main-game"),
       battleArena: document.getElementById("battle-arena"),
       turnPhaseBadge: document.getElementById("turn-phase-badge"),
       comboStreakPill: document.getElementById("combo-streak-pill"),
-      topicLabel: document.getElementById("topic-label"),
       telegraphBanner: document.getElementById("telegraph-banner"),
       telegraphText: document.getElementById("telegraph-text"),
-      projectileLayer: document.getElementById("projectile-layer"),
-      conceptCalloutAnchor: document.getElementById("concept-callout-anchor"),
+      stageIndicator: document.getElementById("stage-indicator"),
+      topicLabel: document.getElementById("topic-label"),
       playerHpText: document.getElementById("player-hp-text"),
       playerHpBar: document.getElementById("player-hp-bar"),
-      playerPopupAnchor: document.getElementById("player-popup-anchor"),
-      playerShieldFx: document.getElementById("player-shield-fx"),
       playerSprite: document.getElementById("player-sprite"),
+      playerShieldFx: document.getElementById("player-shield-fx"),
+      playerPopupAnchor: document.getElementById("player-popup-anchor"),
       enemyName: document.getElementById("enemy-name"),
       enemyHpText: document.getElementById("enemy-hp-text"),
       enemyHpBar: document.getElementById("enemy-hp-bar"),
-      enemyPopupAnchor: document.getElementById("enemy-popup-anchor"),
       enemySprite: document.getElementById("enemy-sprite"),
+      enemyPopupAnchor: document.getElementById("enemy-popup-anchor"),
+      projectileLayer: document.getElementById("projectile-layer"),
+      conceptCalloutAnchor: document.getElementById("concept-callout-anchor"),
+      objectiveTypeLabel: document.getElementById("objective-type-label"),
+      spellDamageBadge: document.getElementById("spell-damage-badge"),
+      spellPrompt: document.getElementById("spell-prompt"),
+      indentGuideBar: document.getElementById("indent-guide-bar"),
+      codeLinesContainer: document.getElementById("code-lines-container"),
+      turnCounter: document.getElementById("turn-counter"),
+      blocksCounter: document.getElementById("blocks-counter"),
+      castSpellBtn: document.getElementById("cast-spell-btn"),
+      hintBtn: document.getElementById("hint-btn"),
+      resetLinesBtn: document.getElementById("reset-lines-btn"),
       hintBox: document.getElementById("hint-box"),
       hintBody: document.getElementById("hint-body"),
       feedbackBox: document.getElementById("feedback-box"),
@@ -1306,30 +1356,27 @@
       feedbackTitle: document.getElementById("feedback-title"),
       feedbackBody: document.getElementById("feedback-body"),
       nextTurnBtn: document.getElementById("next-turn-btn"),
-      editorPanel: document.getElementById("editor-panel"),
-      objectiveTypeLabel: document.getElementById("objective-type-label"),
-      spellDamageBadge: document.getElementById("spell-damage-badge"),
-      spellPrompt: document.getElementById("spell-prompt"),
-      hintBtn: document.getElementById("hint-btn"),
-      resetLinesBtn: document.getElementById("reset-lines-btn"),
-      indentGuideBar: document.getElementById("indent-guide-bar"),
-      codeLinesContainer: document.getElementById("code-lines-container"),
-      turnCounter: document.getElementById("turn-counter"),
-      blocksCounter: document.getElementById("blocks-counter"),
-      castSpellBtn: document.getElementById("cast-spell-btn"),
+      lessonGuideBtn: document.getElementById("lesson-guide-btn"),
+      curriculumBtn: document.getElementById("curriculum-btn"),
+      soundToggleBtn: document.getElementById("sound-toggle-btn"),
+      soundIcon: document.getElementById("sound-icon"),
+      settingsBtn: document.getElementById("settings-btn"),
       modalBackdrop: document.getElementById("modal-backdrop"),
       modalCard: document.getElementById("modal-card")
     };
 
     /**
      * =========================================================================
-     * 3. WEB AUDIO API RETRO SOUND SYNTHESIZER (ZERO EXTERNAL ASSETS)
+     * 3. RETRO SOUND SYNTHESIZER (WEB AUDIO API — ZERO EXTERNAL MP3 FILES)
      * =========================================================================
      */
-    const sfx = {
-      ctx: null,
-      muted: false,
-      ensureContext() {
+    class RetroSoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) this.ctx = new AudioCtx();
@@ -1337,68 +1384,75 @@
         if (this.ctx && this.ctx.state === "suspended") {
           this.ctx.resume();
         }
-      },
-      tone(freq, type, duration, delay = 0, vol = 0.08) {
+      }
+
+      playTone(freq, type = "sine", duration = 0.14, delay = 0, gainVal = 0.14) {
         if (this.muted) return;
         try {
-          this.ensureContext();
+          this.init();
           if (!this.ctx) return;
           const now = this.ctx.currentTime + delay;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(vol, now);
+          gain.gain.setValueAtTime(gainVal, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + duration);
-        } catch (e) {
-          // Ignore audio errors on restricted autoplay contexts
+        } catch (err) {
+          // Audio blocked by browser autoplay policy until user interacts
         }
-      },
-      click() {
-        this.tone(520, "triangle", 0.06, 0, 0.06);
-      },
-      castAttack() {
-        this.tone(440, "sine", 0.12, 0, 0.09);
-        this.tone(660, "triangle", 0.16, 0.07, 0.09);
-      },
-      enemyHit() {
-        this.tone(180, "sawtooth", 0.14, 0, 0.09);
-        this.tone(110, "square", 0.18, 0.05, 0.08);
-      },
-      shieldBlock() {
-        this.tone(587.33, "sine", 0.14, 0, 0.09);
-        this.tone(880, "triangle", 0.22, 0.06, 0.09);
-      },
-      error() {
-        this.tone(220, "sawtooth", 0.16, 0, 0.09);
-        this.tone(165, "sawtooth", 0.22, 0.12, 0.09);
-      },
-      victory() {
-        this.tone(523.25, "triangle", 0.14, 0, 0.09);
-        this.tone(659.25, "triangle", 0.14, 0.11, 0.09);
-        this.tone(783.99, "triangle", 0.16, 0.22, 0.09);
-        this.tone(1046.5, "triangle", 0.32, 0.34, 0.1);
       }
-    };
+
+      click() {
+        this.playTone(540, "triangle", 0.06, 0, 0.08);
+      }
+
+      indent() {
+        this.playTone(680, "sine", 0.07, 0, 0.08);
+      }
+
+      spellSuccess() {
+        this.playTone(523.25, "triangle", 0.12, 0.00, 0.15);
+        this.playTone(659.25, "triangle", 0.12, 0.08, 0.15);
+        this.playTone(783.99, "triangle", 0.16, 0.16, 0.18);
+        this.playTone(1046.5, "sine", 0.28, 0.24, 0.18);
+      }
+
+      shieldBlock() {
+        this.playTone(392.0, "sine", 0.12, 0.00, 0.16);
+        this.playTone(587.33, "triangle", 0.16, 0.07, 0.18);
+        this.playTone(880.0, "sine", 0.28, 0.15, 0.16);
+      }
+
+      enemyHit() {
+        this.playTone(180, "sawtooth", 0.18, 0.00, 0.20);
+        this.playTone(120, "square", 0.24, 0.08, 0.20);
+      }
+
+      syntaxError() {
+        this.playTone(210, "sawtooth", 0.18, 0.00, 0.18);
+        this.playTone(145, "sawtooth", 0.30, 0.14, 0.22);
+      }
+
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, "triangle", 0.16, idx * 0.11, 0.16);
+        });
+      }
+    }
+
+    const sfx = new RetroSoundFX();
 
     /**
      * =========================================================================
-     * 4. PROGRESSIVE PUZZLE SELECTION, LINE SCRAMBLER & SOLUTION VALIDATOR
+     * 4. PUZZLE RETRIEVAL, SCRAMBLING & VALIDATION HELPERS
      * =========================================================================
      */
-    function shuffleArray(items) {
-      const copy = [...items];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function initStagePuzzleOrder() {
       state.attackIndex = 0;
       state.defenseIndex = 0;
@@ -1419,218 +1473,172 @@
       return [puzzle.solution, ...(puzzle.altSolutions || [])];
     }
 
-    function isPuzzleSolved(userLines, puzzle, allowIndent) {
-      const validSolutions = getValidSolutions(puzzle);
-      return validSolutions.some((sol) => {
-        if (userLines.length !== sol.length) return false;
-        return sol.every((target, idx) => {
-          const textMatches = userLines[idx].text === target.text;
-          const indentMatches = allowIndent ? userLines[idx].indent === target.indent : true;
-          return textMatches && indentMatches;
-        });
+    function linesMatchSolution(lines, solution) {
+      if (lines.length !== solution.length) return false;
+      return lines.every((line, idx) => {
+        return line.text === solution[idx].text && line.indent === solution[idx].indent;
       });
     }
 
+    function isPuzzleSolved(lines, puzzle) {
+      return getValidSolutions(puzzle).some((sol) => linesMatchSolution(lines, sol));
+    }
+
     /**
-     * Scrambles code line order while keeping every line unindented (indent: 0)
-     * so players handle all indentation themselves.
+     * Scrambles line order randomly while keeping ALL lines flush at the left
+     * edge (indent: 0) so players handle all indentation themselves.
      */
-    function scrambleLines(puzzle, allowIndent) {
-      const baseLines = puzzle.solution.map((item) => ({
+    function scrambleLines(puzzle) {
+      const base = puzzle.solution.map((item, idx) => ({
+        id: idx,
         text: item.text,
         indent: 0
       }));
 
-      let scrambled = shuffleArray(baseLines);
-      let safety = 0;
-      while (isPuzzleSolved(scrambled, puzzle, allowIndent) && safety < 15) {
-        scrambled = shuffleArray(baseLines);
-        safety++;
+      let attempts = 0;
+      do {
+        for (let i = base.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [base[i], base[j]] = [base[j], base[i]];
+        }
+        attempts++;
+      } while (isPuzzleSolved(base, puzzle) && attempts < 20);
+
+      // Guarantee scrambled line order even on 2-line puzzles
+      if (base.length >= 2 && base.every((item, idx) => item.text === puzzle.solution[idx].text)) {
+        [base[0], base[1]] = [base[1], base[0]];
       }
 
-      if (isPuzzleSolved(scrambled, puzzle, allowIndent) && scrambled.length > 1) {
-        [scrambled[0], scrambled[1]] = [scrambled[1], scrambled[0]];
-      }
-
-      return scrambled;
+      return base;
     }
 
     /**
-     * =========================================================================
-     * 5. SINGLE-PASS PYTHON SYNTAX HIGHLIGHTER
-     * =========================================================================
+     * Single-pass Python syntax highlighter
      */
-    function escapeHtml(str) {
-      return str
+    function highlightPython(codeText) {
+      const escaped = codeText
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-    }
 
-    function highlightPython(codeText) {
-      const escaped = escapeHtml(codeText);
-      const tokenRegex =
-        /(&quot;.*?&quot;|".*?"|'.*?')|\b(def|if|else|elif|for|while|return|in)\b|\b(True|False|None)\b|\b(\d+)\b|\b([a-zA-Z_]\w*)(?=\s*\()|(\+=|-=|==|!=|&lt;=|&gt;=|&lt;|&gt;|\+|-|\*|=|:)/g;
+      const tokenRegex = /("(?:[^"\\]|\\.)*")|\b(def|if|else|for|while|return|in)\b|\b(True|False)\b|\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\s*\()|\b(\d+)\b/g;
 
-      return escaped.replace(tokenRegex, (match, strTok, kwTok, boolTok, numTok, fnTok, opTok) => {
-        if (strTok) return `<span class="py-str">${strTok}</span>`;
-        if (kwTok) return `<span class="py-kw">${kwTok}</span>`;
-        if (boolTok) return `<span class="py-bool">${boolTok}</span>`;
-        if (numTok) return `<span class="py-num">${numTok}</span>`;
-        if (fnTok) return `<span class="py-fn">${fnTok}</span>`;
-        if (opTok) return `<span class="py-op">${opTok}</span>`;
+      return escaped.replace(tokenRegex, (match, strLit, kw, boolLit, fnName, numLit) => {
+        if (strLit !== undefined) return `<span class="py-str">${strLit}</span>`;
+        if (kw !== undefined) return `<span class="py-kw">${kw}</span>`;
+        if (boolLit !== undefined) return `<span class="py-bool">${boolLit}</span>`;
+        if (fnName !== undefined) return `<span class="py-fn">${fnName}</span>`;
+        if (numLit !== undefined) return `<span class="py-num">${numLit}</span>`;
         return match;
       });
     }
 
     /**
      * =========================================================================
-     * 6. UI RENDERING, TURN LOADER & CODE LINE CARDS
+     * 5. UI RENDERING & ARENA / EDITOR UPDATES
      * =========================================================================
      */
-    function updateHpBars() {
-      const monster = getCurrentMonster();
-      const playerPct = Math.max(0, Math.round((state.playerHp / state.playerMaxHp) * 100));
-      const enemyPct = Math.max(0, Math.round((state.enemyHp / monster.maxHp) * 100));
+    function updateTitleScreenButtons() {
+      if (state.bossUnlocked) {
+        el.titleBossBtn.classList.remove("hidden");
+      } else {
+        el.titleBossBtn.classList.add("hidden");
+      }
+    }
 
+    function showTitleScreen() {
+      state.inBattle = false;
+      closeModal();
+      updateTitleScreenButtons();
+      el.gameHeader.classList.add("hidden");
+      el.mainGame.classList.add("hidden");
+      el.titleScreen.classList.remove("hidden");
+    }
+
+    function enterBattleView() {
+      state.inBattle = true;
+      el.titleScreen.classList.add("hidden");
+      el.gameHeader.classList.remove("hidden");
+      el.mainGame.classList.remove("hidden");
+    }
+
+    function renderArena() {
+      const monster = getCurrentMonster();
+      const puzzle = getCurrentPuzzle();
+
+      el.stageIndicator.textContent = state.isBossMode
+        ? "BOSS"
+        : `${state.monsterIndex + 1} / ${MONSTERS.length}`;
+      el.topicLabel.textContent = monster.topic;
+
+      // Player HP
+      const pPct = Math.max(0, Math.min(100, (state.playerHp / state.playerMaxHp) * 100));
       el.playerHpText.textContent = `${state.playerHp}/${state.playerMaxHp}`;
-      el.playerHpBar.style.width = `${playerPct}%`;
+      el.playerHpBar.style.width = `${pPct}%`;
       el.playerHpBar.className = `h-full rounded-full transition-all duration-500 ease-out ${
-        playerPct <= 30
-          ? "bg-gradient-to-r from-rose-500 to-amber-500"
+        pPct <= 30
+          ? "bg-gradient-to-r from-rose-600 to-amber-500"
           : "bg-gradient-to-r from-emerald-500 to-cyan-400"
       }`;
 
+      // Enemy HP & Sprite
+      const ePct = Math.max(0, Math.min(100, (state.enemyHp / monster.maxHp) * 100));
+      el.enemyName.textContent = state.isBossMode && state.bossEnraged
+        ? `${monster.name} (Overclocked)`
+        : monster.name;
       el.enemyHpText.textContent = `${state.enemyHp}/${monster.maxHp}`;
-      el.enemyHpBar.style.width = `${enemyPct}%`;
-    }
+      el.enemyHpBar.style.width = `${ePct}%`;
+      el.enemySprite.textContent = state.isBossMode && state.bossEnraged ? "😈" : monster.emoji;
 
-    function syncHintDisplay() {
-      const puzzle = getCurrentPuzzle();
-      if (state.turnLocked) {
-        el.hintBox.classList.add("hidden");
-        el.hintBtn.classList.add("hidden");
-        el.hintBtn.disabled = true;
-        return;
-      }
-
-      el.hintBtn.classList.remove("hidden");
-      el.hintBtn.disabled = false;
-
-      if (state.hintVisible) {
-        el.hintBody.textContent = puzzle.hint;
-        el.hintBox.classList.remove("hidden");
-        el.hintBtn.innerHTML = "<span>💡 Hide Hint</span>";
-      } else {
-        el.hintBox.classList.add("hidden");
-        el.hintBtn.innerHTML = "<span>💡 Show Hint</span>";
-      }
-    }
-
-    function showFeedback({ type, title, body, continueLabel }) {
-      const isSuccess = type === "success";
-      el.feedbackBox.className = `rounded-2xl border p-4 transition-all duration-300 shadow-lg ${
-        isSuccess
-          ? "border-emerald-500/50 bg-emerald-950/80 text-emerald-100"
-          : "border-rose-500/50 bg-rose-950/85 text-rose-100"
-      }`;
-      el.feedbackIcon.textContent = isSuccess ? "✅" : "⚠️";
-      el.feedbackTitle.textContent = title;
-      el.feedbackTitle.className = `text-sm sm:text-base font-extrabold mb-1 ${
-        isSuccess ? "text-emerald-300" : "text-rose-300"
-      }`;
-      el.feedbackBody.textContent = body;
-      el.nextTurnBtn.textContent = continueLabel || "Continue ➔";
-      el.feedbackBox.classList.remove("hidden");
-    }
-
-    function loadTurn() {
-      const monster = getCurrentMonster();
-      const puzzle = getCurrentPuzzle();
-      const isAttackTurn = state.phase === "PLAYER_ATTACK";
-
-      state.turnLocked = false;
-      state.dragSrcIndex = null;
-
-      // Reset panels & buttons
-      el.feedbackBox.classList.add("hidden");
-      el.castSpellBtn.disabled = false;
-      el.castSpellBtn.classList.remove("opacity-50", "cursor-not-allowed");
-      el.resetLinesBtn.disabled = false;
-      el.resetLinesBtn.classList.remove("opacity-50", "cursor-not-allowed");
-
-      // Header & Arena metadata
-      if (state.isBossMode) {
-        el.stageIndicator.textContent = "BOSS";
-        el.stageIndicator.className = "font-bold text-purple-300";
-      } else {
-        el.stageIndicator.textContent = `${state.monsterIndex + 1} / ${MONSTERS.length}`;
-        el.stageIndicator.className = "font-bold text-cyan-400";
-      }
-
-      el.enemyName.textContent =
-        state.isBossMode && state.bossEnraged ? `${monster.name} ⚡` : monster.name;
-      el.enemySprite.textContent =
-        state.isBossMode && state.bossEnraged ? "😈" : monster.emoji;
-      el.topicLabel.textContent = monster.topic;
+      // Counters & Streak Pill
       el.turnCounter.textContent = state.turnsTaken;
       el.blocksCounter.textContent = state.blocksLanded;
 
       if (state.comboStreak >= 2) {
+        el.comboStreakPill.textContent = state.isBossMode
+          ? `🔥 Overcharge x${state.comboStreak} (+10 DMG)`
+          : `🔥 Streak x${state.comboStreak}`;
         el.comboStreakPill.classList.remove("hidden");
       } else {
         el.comboStreakPill.classList.add("hidden");
       }
 
-      // Turn Phase styling (Attack vs Defend)
-      if (isAttackTurn) {
-        const bonus = getComboBonusDamage();
-        const displayDmg = puzzle.damage + bonus;
-        el.battleArena.classList.remove("turn-defend-glow");
-        el.battleArena.classList.add("turn-attack-glow");
-        el.turnPhaseBadge.className =
-          "px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-extrabold tracking-wide flex items-center gap-2";
+      // Turn Phase Visuals (Attack vs. Defend)
+      if (state.phase === "PLAYER_ATTACK") {
+        el.battleArena.classList.remove("turn-defend-glow", "border-rose-500/40");
+        el.battleArena.classList.add("turn-attack-glow", "border-slate-800");
+        el.turnPhaseBadge.className = "px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs sm:text-sm font-extrabold tracking-wide flex items-center gap-2";
         el.turnPhaseBadge.innerHTML = "<span>⚔️ PLAYER TURN — Attack Phase</span>";
         el.telegraphBanner.classList.add("hidden");
 
-        el.objectiveTypeLabel.className =
-          "text-xs font-bold uppercase tracking-wider text-amber-400";
+        el.objectiveTypeLabel.className = "text-xs font-bold uppercase tracking-wider text-amber-400";
         el.objectiveTypeLabel.textContent = "⚔️ Attack Spell Objective";
-        el.spellDamageBadge.className =
-          "text-[11px] font-code px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30";
-        el.spellDamageBadge.textContent =
-          bonus > 0 ? `${displayDmg} DMG (+${bonus} Combo)` : `${displayDmg} DMG`;
+        el.spellDamageBadge.className = "text-[11px] font-code px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        const bonus = getComboBonusDamage();
+        el.spellDamageBadge.textContent = bonus > 0 ? `${puzzle.damage} + ${bonus} DMG` : `${puzzle.damage} DMG`;
 
-        el.castSpellBtn.className =
-          "w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-cyan-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer";
+        el.castSpellBtn.className = "w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-cyan-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer";
         el.castSpellBtn.innerHTML = "<span>⚔️ Cast Attack</span>";
       } else {
-        const enragedBonus = state.isBossMode && state.bossEnraged ? 5 : 0;
-        const incomingDmg = puzzle.enemyDamage + enragedBonus;
-        el.battleArena.classList.remove("turn-attack-glow");
-        el.battleArena.classList.add("turn-defend-glow");
-        el.turnPhaseBadge.className =
-          "px-3 py-1 rounded-xl bg-rose-500/15 border border-rose-500/45 text-rose-300 text-xs sm:text-sm font-extrabold tracking-wide flex items-center gap-2";
+        el.battleArena.classList.remove("turn-attack-glow", "border-slate-800");
+        el.battleArena.classList.add("turn-defend-glow", "border-rose-500/40");
+        el.turnPhaseBadge.className = "px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs sm:text-sm font-extrabold tracking-wide flex items-center gap-2";
         el.turnPhaseBadge.innerHTML = "<span>🛡️ ENEMY TURN — Defend / Block Phase</span>";
 
-        el.telegraphText.textContent = `${monster.name} winds up ${puzzle.enemyAttackName} for ${incomingDmg} DMG!`;
+        const incomingDmg = (puzzle.enemyDamage || 25) + (state.isBossMode && state.bossEnraged ? 5 : 0);
+        el.telegraphText.textContent = `${monster.name} winds up ${puzzle.enemyAttackName || "Heavy Strike"} for ${incomingDmg} DMG!`;
         el.telegraphBanner.classList.remove("hidden");
 
-        el.objectiveTypeLabel.className =
-          "text-xs font-bold uppercase tracking-wider text-cyan-400";
+        el.objectiveTypeLabel.className = "text-xs font-bold uppercase tracking-wider text-cyan-400";
         el.objectiveTypeLabel.textContent = "🛡️ Defensive Shield Objective";
-        el.spellDamageBadge.className =
-          "text-[11px] font-code px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
-        el.spellDamageBadge.textContent = `Block ${incomingDmg} DMG`;
+        el.spellDamageBadge.className = "text-[11px] font-code px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
+        el.spellDamageBadge.textContent = `BLOCK ${incomingDmg} DMG`;
 
-        el.castSpellBtn.className =
-          "w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer";
+        el.castSpellBtn.className = "w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer";
         el.castSpellBtn.innerHTML = "<span>🛡️ Cast Shield</span>";
       }
 
-      el.spellPrompt.textContent = puzzle.prompt;
-
-      // Indentation instructions tailored to Stage 1 vs Stages 2-4 vs Secret Boss
+      // Indentation guide bar adapts by stage
       if (!monster.allowIndent) {
         el.indentGuideBar.innerHTML = `
           <span>Use <strong class="text-white">▲ ▼</strong> (or drag) to reorder lines.</span>
@@ -1638,213 +1646,222 @@
         `;
       } else if ((monster.maxIndent || 1) >= 2) {
         el.indentGuideBar.innerHTML = `
-          <span>Use <strong class="text-white">▲ ▼</strong> to reorder lines and <strong class="text-purple-300">⇤ ⇥</strong> to indent up to 2 levels (<code class="font-code text-purple-300">········</code>).</span>
-          <span class="text-amber-300 font-medium">👑 Boss Rule: Each colon (:) pushes its block one level deeper!</span>
+          <span>Use <strong class="text-white">▲ ▼</strong> to reorder, and <strong class="text-purple-300">⇤ ⇥</strong> for 1-level (<code class="font-code text-purple-300">····</code>) or 2-level (<code class="font-code text-purple-300">········</code>) nesting.</span>
+          <span class="text-purple-300 font-medium">👾 Extra Hard: Every line starts at the left edge!</span>
         `;
       } else {
         el.indentGuideBar.innerHTML = `
-          <span>Use <strong class="text-white">▲ ▼</strong> to reorder lines and <strong class="text-cyan-300">⇤ ⇥</strong> to push steps inward (<code class="font-code text-cyan-300">····</code>).</span>
-          <span class="text-amber-300 font-medium">⚡ Rule: Lines after a colon (:) must be pushed inward!</span>
+          <span>Use <strong class="text-white">▲ ▼</strong> (or drag) to reorder, and <strong class="text-cyan-300">⇤ ⇥</strong> to indent lines under <code class="font-code text-purple-300">:</code>.</span>
+          <span class="text-slate-400 font-code">1 indent = 4 spaces (<span class="text-cyan-400">····</span>)</span>
         `;
       }
 
-      state.currentLines = scrambleLines(puzzle, monster.allowIndent);
-      renderCodeLines();
-
-      state.hintVisible = state.autoHints;
-      syncHintDisplay();
-      updateHpBars();
+      el.spellPrompt.textContent = puzzle.prompt;
     }
 
     function renderCodeLines() {
       const monster = getCurrentMonster();
-      const maxIndentLevel = monster.maxIndent || 1;
+      const maxIndent = monster.maxIndent || 1;
       el.codeLinesContainer.innerHTML = "";
 
-      state.currentLines.forEach((lineObj, index) => {
+      state.currentLines.forEach((line, index) => {
         const card = document.createElement("div");
-        card.className =
-          "code-line-card flex items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-slate-700 select-none";
+        card.className = "code-line-card flex items-center justify-between gap-2 bg-slate-950/90 hover:bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl p-2 sm:p-2.5 select-none";
         card.setAttribute("role", "listitem");
+        card.setAttribute("data-line-index", String(index));
         card.draggable = !state.turnLocked;
 
-        // Drag-and-Drop handlers
         card.addEventListener("dragstart", (e) => {
-          if (state.turnLocked) {
-            e.preventDefault();
-            return;
-          }
+          if (state.turnLocked) return;
           state.dragSrcIndex = index;
           card.classList.add("dragging");
-          if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.effectAllowed = "move";
         });
-
         card.addEventListener("dragend", () => {
           card.classList.remove("dragging");
-          el.codeLinesContainer
-            .querySelectorAll(".code-line-card")
-            .forEach((c) => c.classList.remove("drag-over"));
+          document.querySelectorAll(".code-line-card").forEach((c) => c.classList.remove("drag-over"));
         });
-
         card.addEventListener("dragover", (e) => {
           e.preventDefault();
-          if (state.dragSrcIndex !== null && state.dragSrcIndex !== index) {
-            card.classList.add("drag-over");
-          }
+          if (state.turnLocked || state.dragSrcIndex === index) return;
+          card.classList.add("drag-over");
         });
-
         card.addEventListener("dragleave", () => {
           card.classList.remove("drag-over");
         });
-
         card.addEventListener("drop", (e) => {
           e.preventDefault();
           card.classList.remove("drag-over");
-          if (
-            state.turnLocked ||
-            state.dragSrcIndex === null ||
-            state.dragSrcIndex === index
-          ) {
-            return;
-          }
-          const moved = state.currentLines.splice(state.dragSrcIndex, 1)[0];
-          state.currentLines.splice(index, 0, moved);
+          if (state.turnLocked || state.dragSrcIndex === null || state.dragSrcIndex === index) return;
+          const movedItem = state.currentLines.splice(state.dragSrcIndex, 1)[0];
+          state.currentLines.splice(index, 0, movedItem);
           state.dragSrcIndex = null;
           sfx.click();
           renderCodeLines();
         });
 
-        // Left group: line number + visual indent guides + syntax-highlighted Python code
-        const leftGroup = document.createElement("div");
-        leftGroup.className = "flex items-center gap-2 sm:gap-3 min-w-0 flex-1 overflow-x-auto";
+        // Left: Line number + indentation spacer + syntax-highlighted code
+        const codeSide = document.createElement("div");
+        codeSide.className = "flex items-center flex-1 min-w-0 overflow-x-auto py-1 pl-1";
 
         const lineNum = document.createElement("span");
-        lineNum.className =
-          "font-code text-[11px] font-bold text-slate-500 w-4 text-right shrink-0";
-        lineNum.textContent = index + 1;
+        lineNum.className = "font-code text-xs text-slate-600 w-5 shrink-0 select-none";
+        lineNum.textContent = `${index + 1}`;
+        codeSide.appendChild(lineNum);
 
-        const codeWrapper = document.createElement("div");
-        codeWrapper.className = "font-code text-xs sm:text-sm whitespace-nowrap flex items-center";
-
-        if (monster.allowIndent && lineObj.indent > 0) {
-          const indentDots = document.createElement("span");
-          indentDots.className =
-            "text-cyan-500/60 font-bold mr-1 tracking-widest select-none";
-          indentDots.textContent = "····".repeat(lineObj.indent);
-          codeWrapper.appendChild(indentDots);
+        if (monster.allowIndent && line.indent > 0) {
+          const indentSpacer = document.createElement("span");
+          indentSpacer.className = "font-code text-cyan-500/45 tracking-widest mr-1.5 shrink-0";
+          indentSpacer.textContent = "····".repeat(line.indent);
+          codeSide.appendChild(indentSpacer);
         }
 
-        const codeSpan = document.createElement("span");
-        codeSpan.innerHTML = highlightPython(lineObj.text);
-        codeWrapper.appendChild(codeSpan);
+        const codeSpan = document.createElement("code");
+        codeSpan.className = "font-code text-xs sm:text-sm md:text-[15px] whitespace-nowrap text-slate-100";
+        codeSpan.innerHTML = highlightPython(line.text);
+        codeSide.appendChild(codeSpan);
 
-        leftGroup.append(lineNum, codeWrapper);
-
-        // Right group: indent buttons (Stages 2+) & reorder buttons (▲ ▼)
+        // Right: Reorder (▲ ▼) and optional Indent (⇤ ⇥) buttons
         const controls = document.createElement("div");
         controls.className = "flex items-center gap-1 sm:gap-1.5 shrink-0";
 
         if (monster.allowIndent) {
-          const outdentBtn = createControlButton(
-            "⇤",
-            "Decrease Indent",
-            lineObj.indent === 0,
-            () => {
-              if (state.turnLocked || lineObj.indent === 0) return;
-              state.currentLines[index].indent--;
-              sfx.click();
-              renderCodeLines();
-            }
-          );
+          const outdentBtn = document.createElement("button");
+          outdentBtn.type = "button";
+          outdentBtn.title = "Unindent (Move Left)";
+          outdentBtn.ariaLabel = "Unindent line";
+          outdentBtn.disabled = state.turnLocked || line.indent === 0;
+          outdentBtn.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none border border-slate-700/80 text-cyan-300 font-code text-xs font-bold flex items-center justify-center transition cursor-pointer";
+          outdentBtn.textContent = "⇤";
+          outdentBtn.addEventListener("click", () => indentLine(index, -1));
 
-          const indentBtn = createControlButton(
-            "⇥",
-            "Increase Indent (4 spaces)",
-            lineObj.indent >= maxIndentLevel,
-            () => {
-              if (state.turnLocked || lineObj.indent >= maxIndentLevel) return;
-              state.currentLines[index].indent++;
-              sfx.click();
-              renderCodeLines();
-            }
-          );
+          const indentBtn = document.createElement("button");
+          indentBtn.type = "button";
+          indentBtn.title = "Indent (Push Inward 4 Spaces)";
+          indentBtn.ariaLabel = "Indent line";
+          indentBtn.disabled = state.turnLocked || line.indent >= maxIndent;
+          indentBtn.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none border border-slate-700/80 text-cyan-300 font-code text-xs font-bold flex items-center justify-center transition cursor-pointer";
+          indentBtn.textContent = "⇥";
+          indentBtn.addEventListener("click", () => indentLine(index, 1));
 
-          controls.append(outdentBtn, indentBtn);
+          controls.appendChild(outdentBtn);
+          controls.appendChild(indentBtn);
         }
 
-        const upBtn = createControlButton(
-          "▲",
-          "Move Line Up",
-          index === 0,
-          () => {
-            if (state.turnLocked || index === 0) return;
-            [state.currentLines[index - 1], state.currentLines[index]] = [
-              state.currentLines[index],
-              state.currentLines[index - 1]
-            ];
-            sfx.click();
-            renderCodeLines();
-          }
-        );
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.title = "Move Line Up";
+        upBtn.ariaLabel = "Move line up";
+        upBtn.disabled = state.turnLocked || index === 0;
+        upBtn.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center transition cursor-pointer";
+        upBtn.textContent = "▲";
+        upBtn.addEventListener("click", () => moveLine(index, -1));
 
-        const downBtn = createControlButton(
-          "▼",
-          "Move Line Down",
-          index === state.currentLines.length - 1,
-          () => {
-            if (state.turnLocked || index === state.currentLines.length - 1) return;
-            [state.currentLines[index + 1], state.currentLines[index]] = [
-              state.currentLines[index],
-              state.currentLines[index + 1]
-            ];
-            sfx.click();
-            renderCodeLines();
-          }
-        );
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.title = "Move Line Down";
+        downBtn.ariaLabel = "Move line down";
+        downBtn.disabled = state.turnLocked || index === state.currentLines.length - 1;
+        downBtn.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center transition cursor-pointer";
+        downBtn.textContent = "▼";
+        downBtn.addEventListener("click", () => moveLine(index, 1));
 
-        controls.append(upBtn, downBtn);
-        card.append(leftGroup, controls);
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+
+        card.appendChild(codeSide);
+        card.appendChild(controls);
         el.codeLinesContainer.appendChild(card);
       });
     }
 
-    function createControlButton(label, title, disabled, onClick) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = label;
-      btn.title = title;
-      btn.setAttribute("aria-label", title);
-      btn.disabled = disabled || state.turnLocked;
-      btn.className = `w-8 h-8 sm:w-9 sm:h-9 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center border transition ${
-        disabled || state.turnLocked
-          ? "bg-slate-900/50 border-slate-800 text-slate-600 cursor-not-allowed"
-          : "bg-slate-800 hover:bg-cyan-500/20 active:bg-cyan-500/30 border-slate-700 hover:border-cyan-500/50 text-slate-200 hover:text-cyan-300 cursor-pointer"
-      }`;
-      btn.addEventListener("click", onClick);
-      return btn;
+    function moveLine(index, delta) {
+      if (state.turnLocked) return;
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= state.currentLines.length) return;
+      const temp = state.currentLines[index];
+      state.currentLines[index] = state.currentLines[targetIndex];
+      state.currentLines[targetIndex] = temp;
+      sfx.click();
+      renderCodeLines();
+    }
+
+    function indentLine(index, delta) {
+      if (state.turnLocked) return;
+      const monster = getCurrentMonster();
+      if (!monster.allowIndent) return;
+      const maxIndent = monster.maxIndent || 1;
+      const nextIndent = state.currentLines[index].indent + delta;
+      if (nextIndent < 0 || nextIndent > maxIndent) return;
+      state.currentLines[index].indent = nextIndent;
+      sfx.indent();
+      renderCodeLines();
     }
 
     /**
      * =========================================================================
-     * 7. CONCEPT-ACCURATE LIVE EXECUTION VISUALIZER & COMBAT ANIMATIONS
+     * 6. HINT BOX, FEEDBACK BANNER & LIVE EXECUTION ANIMATIONS
      * =========================================================================
      */
-    function waitMs(ms) {
-      const speedMult = state.animSpeed === "fast" ? 0.5 : 1;
-      return new Promise((resolve) => setTimeout(resolve, Math.round(ms * speedMult)));
+    function updateHintBox() {
+      if (state.turnLocked || !state.hintVisible) {
+        el.hintBox.classList.add("hidden");
+        el.hintBtn.innerHTML = "<span>💡 Show Hint</span>";
+        return;
+      }
+      const puzzle = getCurrentPuzzle();
+      el.hintBody.innerHTML = formatCodeText(puzzle.hint);
+      el.hintBox.classList.remove("hidden");
+      el.hintBtn.innerHTML = "<span>💡 Hide Hint</span>";
+    }
+
+    function hideFeedbackBanner() {
+      el.feedbackBox.classList.add("hidden");
+    }
+
+    function showFeedbackBanner({ type, title, body, buttonText }) {
+      el.feedbackBox.classList.remove(
+        "hidden",
+        "bg-emerald-950/85", "border-emerald-500/45",
+        "bg-rose-950/85", "border-rose-500/45"
+      );
+
+      if (type === "success") {
+        el.feedbackBox.classList.add("bg-emerald-950/85", "border-emerald-500/45");
+        el.feedbackIcon.textContent = "✅";
+        el.feedbackTitle.className = "text-sm sm:text-base font-bold mb-1 text-emerald-300";
+      } else {
+        el.feedbackBox.classList.add("bg-rose-950/85", "border-rose-500/45");
+        el.feedbackIcon.textContent = "💥";
+        el.feedbackTitle.className = "text-sm sm:text-base font-bold mb-1 text-rose-300";
+      }
+
+      el.feedbackTitle.textContent = title;
+      el.feedbackBody.innerHTML = formatCodeText(body);
+      el.nextTurnBtn.textContent = buttonText || "Continue ➔";
+      el.feedbackBox.classList.remove("hidden");
+    }
+
+    function formatCodeText(text) {
+      return text.replace(/`([^`]+)`/g, '<code class="font-code px-1.5 py-0.5 rounded bg-slate-900/90 text-cyan-300 text-xs">$1</code>');
+    }
+
+    function waitMs(baseMs) {
+      const mult = state.animSpeed === "fast" ? 0.55 : 1;
+      return new Promise((resolve) => setTimeout(resolve, Math.round(baseMs * mult)));
     }
 
     function spawnFloatingPopup(anchorEl, text, colorClass) {
-      const popup = document.createElement("div");
-      popup.className = `font-code font-extrabold text-base sm:text-xl whitespace-nowrap drop-shadow-md animate-damage-popup ${colorClass}`;
-      popup.textContent = text;
-      anchorEl.appendChild(popup);
-      setTimeout(() => popup.remove(), 1200);
+      const badge = document.createElement("div");
+      badge.className = `animate-damage-popup font-code font-extrabold text-sm sm:text-lg whitespace-nowrap drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)] ${colorClass}`;
+      badge.textContent = text;
+      anchorEl.appendChild(badge);
+      setTimeout(() => badge.remove(), 1200);
     }
 
     function launchProjectile(emoji, direction = "right") {
       const proj = document.createElement("div");
-      proj.className = `absolute top-1/2 text-3xl sm:text-4xl drop-shadow-[0_0_12px_rgba(34,211,238,0.8)] ${
+      proj.className = `absolute top-1/2 text-3xl sm:text-4xl select-none ${
         direction === "right" ? "projectile-right" : "projectile-left"
       }`;
       proj.textContent = emoji;
@@ -1852,22 +1869,14 @@
       setTimeout(() => proj.remove(), 550);
     }
 
-    function showConceptCallout(icon, label, valueText, colorStyle = "cyan") {
-      el.conceptCalloutAnchor.innerHTML = "";
-      const styles = {
-        cyan: "bg-slate-950/95 border-cyan-400/70 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.35)]",
-        amber: "bg-slate-950/95 border-amber-400/70 text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.35)]",
-        emerald: "bg-slate-950/95 border-emerald-400/70 text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.35)]",
-        purple: "bg-slate-950/95 border-purple-400/70 text-purple-200 shadow-[0_0_20px_rgba(192,132,252,0.35)]"
-      };
-      const badge = document.createElement("div");
-      badge.className = `px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-bold flex items-center gap-2 backdrop-blur-md transition-all duration-200 ${styles[colorStyle] || styles.cyan}`;
-      badge.innerHTML = `<span>${icon}</span><span class="text-slate-300 font-semibold">${label}:</span><span class="font-code font-extrabold">${valueText}</span>`;
-      el.conceptCalloutAnchor.appendChild(badge);
-    }
-
-    function clearConceptCallout() {
-      el.conceptCalloutAnchor.innerHTML = "";
+    function pulseShieldDome(durationMs = 850) {
+      el.playerShieldFx.classList.remove("hidden", "shield-dome-active");
+      void el.playerShieldFx.offsetWidth;
+      el.playerShieldFx.classList.add("shield-dome-active");
+      setTimeout(() => {
+        el.playerShieldFx.classList.add("hidden");
+        el.playerShieldFx.classList.remove("shield-dome-active");
+      }, durationMs);
     }
 
     function setCodeLineVisuals({ activeIndices = [], skippedIndices = [] } = {}) {
@@ -1878,54 +1887,90 @@
       });
     }
 
-    function pulseShieldDome(durationMs = 700) {
-      el.playerShieldFx.classList.remove("hidden", "shield-dome-active");
-      void el.playerShieldFx.offsetWidth;
-      el.playerShieldFx.classList.add("shield-dome-active");
-      setTimeout(() => {
-        el.playerShieldFx.classList.add("hidden");
-        el.playerShieldFx.classList.remove("shield-dome-active");
-      }, durationMs);
+    function showConceptCallout(icon, label, value, color = "cyan") {
+      const colorMap = {
+        cyan: "bg-cyan-950/90 border-cyan-400/60 text-cyan-200",
+        emerald: "bg-emerald-950/90 border-emerald-400/60 text-emerald-200",
+        amber: "bg-amber-950/90 border-amber-400/60 text-amber-200",
+        purple: "bg-purple-950/90 border-purple-400/60 text-purple-200"
+      };
+      const badge = document.createElement("div");
+      badge.className = `animate-concept-badge absolute top-0 left-1/2 px-3 py-1.5 rounded-xl border shadow-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap ${
+        colorMap[color] || colorMap.cyan
+      }`;
+      badge.innerHTML = `
+        <span class="text-sm">${icon}</span>
+        <span class="opacity-85">${label}:</span>
+        <code class="font-code font-extrabold">${value}</code>
+      `;
+      el.conceptCalloutAnchor.innerHTML = "";
+      el.conceptCalloutAnchor.appendChild(badge);
     }
 
     function triggerSingleStrike({ emoji, damageText, isFinalHit = true }) {
-      sfx.castAttack();
-      el.playerSprite.classList.remove("animate-idle");
+      sfx.spellSuccess();
+      el.playerSprite.classList.remove("animate-idle", "animate-player-attack");
+      void el.playerSprite.offsetWidth;
       el.playerSprite.classList.add("animate-player-attack");
+
       launchProjectile(emoji, "right");
 
       setTimeout(() => {
-        el.playerSprite.classList.remove("animate-player-attack");
-        el.playerSprite.classList.add("animate-idle");
-        sfx.enemyHit();
+        el.enemySprite.classList.remove("animate-idle-delayed", "animate-hit");
+        void el.enemySprite.offsetWidth;
         el.enemySprite.classList.add("animate-hit");
         spawnFloatingPopup(el.enemyPopupAnchor, damageText, "text-amber-300");
-        setTimeout(() => el.enemySprite.classList.remove("animate-hit"), isFinalHit ? 480 : 280);
+
+        if (isFinalHit) {
+          setTimeout(() => {
+            el.playerSprite.classList.remove("animate-player-attack");
+            el.playerSprite.classList.add("animate-idle");
+            el.enemySprite.classList.remove("animate-hit");
+            el.enemySprite.classList.add("animate-idle-delayed");
+          }, 420);
+        }
       }, 240);
     }
 
     /**
-     * Runs a concept-accurate live execution sequence matching the puzzle's Python mechanic
+     * Runs a live, concept-accurate step-by-step execution animation in the
+     * editor and battle arena before applying the final HP change.
      */
     async function runConceptExecutionSequence(puzzle, isAttackTurn) {
       const meta = puzzle.execMeta || {};
       const totalLines = state.currentLines.length;
+      const baseAttackDmg = puzzle.damage || 50;
+      const comboBonus = isAttackTurn ? getComboBonusDamage() : 0;
 
-      // 1. STAGE 1: Variables & print() -> Show Memory Box first, then launch output on print()
+      const triggerComboFollowup = () => {
+        if (comboBonus > 0) {
+          setTimeout(() => {
+            spawnFloatingPopup(el.enemyPopupAnchor, `-${comboBonus} 🔥 COMBO!`, "text-fuchsia-300");
+          }, 320);
+        }
+      };
+
+      // 1. STAGE 1: Variables & print() -> Step through each variable box in user's exact order, then print()
       if (meta.kind === "var_print") {
-        const assignIndices = Array.from({ length: totalLines - 1 }, (_, i) => i);
+        const assignCount = totalLines - 1;
+        for (let i = 0; i < assignCount; i++) {
+          setCodeLineVisuals({ activeIndices: [i] });
+          sfx.click();
+          let stepLabel = (meta.stepLabels && meta.stepLabels[i]) || state.currentLines[i].text;
+          if (meta.dynamicAssign && i === assignCount - 1 && meta.boxLabel) {
+            stepLabel = meta.boxLabel;
+          }
+          showConceptCallout("📦", "Memory Box Saved", stepLabel, "amber");
+          await waitMs(480);
+        }
+
         const printIdx = totalLines - 1;
-
-        setCodeLineVisuals({ activeIndices: assignIndices });
-        sfx.click();
-        showConceptCallout("📦", "Memory Box Saved", meta.boxLabel, "amber");
-        await waitMs(680);
-
         setCodeLineVisuals({ activeIndices: [printIdx] });
         showConceptCallout("📤", "print() Output", meta.outputLabel, "cyan");
 
         if (isAttackTurn) {
-          triggerSingleStrike({ emoji: puzzle.spellEmoji || "🔮", damageText: `-${puzzle.damage} HP` });
+          triggerSingleStrike({ emoji: puzzle.spellEmoji || "🔮", damageText: `-${baseAttackDmg} HP` });
+          triggerComboFollowup();
         } else {
           sfx.shieldBlock();
           pulseShieldDome(850);
@@ -1933,27 +1978,27 @@
         }
         await waitMs(650);
       }
-      // 2. STAGE 2: Conditionals (if / else) -> Scan condition badge, dim skipped branch, highlight chosen branch
+      // 2. STAGE 2: Conditionals (if / else) -> Set variable, scan condition, dim skipped else branch, run true branch
       else if (meta.kind === "if_else") {
-        if (meta.checkIdx > 0) {
-          setCodeLineVisuals({ activeIndices: [0] });
-          sfx.click();
-          await waitMs(380);
-        }
+        setCodeLineVisuals({ activeIndices: [0] });
+        sfx.click();
+        showConceptCallout("📦", "State Set", meta.setupLabel || state.currentLines[0].text, "amber");
+        await waitMs(440);
 
         setCodeLineVisuals({ activeIndices: [meta.checkIdx] });
-        sfx.click();
+        sfx.indent();
         showConceptCallout("🔍", "Checking Condition", `${meta.condText} ➔ ✅ TRUE!`, "cyan");
-        await waitMs(700);
+        await waitMs(560);
 
         setCodeLineVisuals({
           activeIndices: meta.chosenIndices,
           skippedIndices: meta.skippedIndices
         });
-        showConceptCallout("⚡", "Running True Branch", "Chosen step active!", "emerald");
+        showConceptCallout("⚡", "Running True Branch", meta.actionLabel || "Chosen step active!", "emerald");
 
         if (isAttackTurn) {
-          triggerSingleStrike({ emoji: puzzle.spellEmoji || "⚡", damageText: `-${puzzle.damage} HP` });
+          triggerSingleStrike({ emoji: puzzle.spellEmoji || "⚡", damageText: `-${baseAttackDmg} HP` });
+          triggerComboFollowup();
         } else {
           sfx.shieldBlock();
           pulseShieldDome(850);
@@ -1961,80 +2006,103 @@
         }
         await waitMs(680);
       }
-      // 3. STAGE 3: Loops (for / while) -> Loop Counter badge + repeated multi-hit strikes or multi-layer shield rings
-      else if (meta.kind === "loop") {
+      // 3A. STAGE 3: Direct Action Loop (e.g. for i in range(3): fire_bolt(20)) -> Fires exact split per iteration
+      else if (meta.kind === "loop_action") {
         const count = meta.count || 3;
-        if (meta.headerIdx > 0) {
-          setCodeLineVisuals({ activeIndices: [0] });
-          sfx.click();
-          await waitMs(350);
-        }
 
         for (let iter = 1; iter <= count; iter++) {
           setCodeLineVisuals({ activeIndices: [meta.headerIdx, meta.bodyIdx] });
           showConceptCallout("🔁", "Loop Repeating", `Iteration ${iter} of ${count}`, "amber");
 
           if (isAttackTurn) {
-            const splitDmg = (meta.damageSplits && meta.damageSplits[iter - 1]) || Math.round(puzzle.damage / count);
+            const splitDmg =
+              (meta.damageSplits && meta.damageSplits[iter - 1]) ||
+              Math.round(baseAttackDmg / count);
             triggerSingleStrike({
               emoji: puzzle.spellEmoji || "☄️",
               damageText: `-${splitDmg} HP`,
               isFinalHit: iter === count
             });
+            if (iter === count) triggerComboFollowup();
           } else {
             sfx.shieldBlock();
             pulseShieldDome(420);
-            spawnFloatingPopup(el.playerPopupAnchor, `🛡️ Layer ${iter}/${count}`, "text-cyan-300");
+            spawnFloatingPopup(el.playerPopupAnchor, `🛡️ Pulse ${iter}/${count}`, "text-cyan-300");
           }
 
-          await waitMs(440);
+          await waitMs(460);
           setCodeLineVisuals({ activeIndices: [meta.headerIdx] });
-          await waitMs(140);
-        }
-
-        if (meta.postIdx !== null && meta.postIdx !== undefined) {
-          setCodeLineVisuals({ activeIndices: [meta.postIdx] });
-          showConceptCallout("✅", "Loop Finished", "Running final line after loop!", "emerald");
-          if (!isAttackTurn) {
-            sfx.shieldBlock();
-            pulseShieldDome(750);
-            spawnFloatingPopup(el.playerPopupAnchor, "🛡️ DOME ACTIVE!", "text-emerald-300");
-          }
-          await waitMs(520);
+          await waitMs(130);
         }
       }
-      // 4. STAGE 4: Functions (def / return) -> Store Spell Blueprint rune first, then flash def + call together
-      else if (meta.kind === "function") {
-        setCodeLineVisuals({ activeIndices: meta.defIndices });
+      // 3B. STAGE 3: Accumulator Loop + Post-Loop Finisher (charges counter inside loop, then fires once after!)
+      else if (meta.kind === "loop_accumulate") {
+        setCodeLineVisuals({ activeIndices: [0] });
         sfx.click();
-        showConceptCallout("📜", "Shortcut Saved (def)", meta.fnName, "purple");
-        await waitMs(700);
+        showConceptCallout("📦", "Counter Ready", meta.setupLabel || state.currentLines[0].text, "amber");
+        await waitMs(420);
 
-        setCodeLineVisuals({ activeIndices: [...meta.defIndices, meta.callIdx] });
-        showConceptCallout("🚀", "Shortcut Triggered!", `Running ${meta.fnName}`, "cyan");
+        const iterLabels = meta.iterLabels || ["Cycle 1", "Cycle 2"];
+        for (let i = 0; i < iterLabels.length; i++) {
+          setCodeLineVisuals({ activeIndices: [meta.headerIdx, meta.bodyIdx] });
+          sfx.indent();
+          showConceptCallout("🔁", `Loop Cycle ${i + 1}/${iterLabels.length}`, iterLabels[i], "cyan");
+          await waitMs(420);
+        }
+
+        setCodeLineVisuals({ activeIndices: [meta.postIdx] });
+        showConceptCallout("🚀", "Loop Finished • Firing!", meta.postLabel || state.currentLines[meta.postIdx].text, "emerald");
 
         if (isAttackTurn) {
-          triggerSingleStrike({ emoji: puzzle.spellEmoji || "🌟", damageText: `-${puzzle.damage} HP` });
+          triggerSingleStrike({ emoji: puzzle.spellEmoji || "🔦", damageText: `-${baseAttackDmg} HP` });
+          triggerComboFollowup();
         } else {
           sfx.shieldBlock();
           pulseShieldDome(850);
-          spawnFloatingPopup(el.playerPopupAnchor, "🛡️ BLOCKED! 0 DMG", "text-cyan-300");
+          spawnFloatingPopup(el.playerPopupAnchor, `🛡️ ${meta.postLabel || "SHIELD ACTIVE!"}`, "text-emerald-300");
         }
         await waitMs(680);
       }
-      // 5. BOSS MODE: Multi-Concept Combo Visualizer (steps through nested blocks + multi-hit strike)
+      // 4. STAGE 4: Functions (def / return) -> Define blueprint -> Call function -> Return value & fire!
+      else if (meta.kind === "function") {
+        setCodeLineVisuals({ activeIndices: [meta.headerIdx, ...meta.bodyIndices] });
+        sfx.click();
+        showConceptCallout("📜", "Shortcut Saved", `def ${meta.fnName}`, "purple");
+        await waitMs(460);
+
+        setCodeLineVisuals({ activeIndices: [meta.callIdx] });
+        sfx.indent();
+        showConceptCallout("📞", "Calling Shortcut", meta.fnName, "cyan");
+        await waitMs(440);
+
+        setCodeLineVisuals({ activeIndices: [...meta.bodyIndices, meta.callIdx] });
+        showConceptCallout("↩️", "Returned Result", meta.returnLabel || "Ready!", "emerald");
+
+        if (isAttackTurn) {
+          triggerSingleStrike({ emoji: puzzle.spellEmoji || "🌟", damageText: `-${baseAttackDmg} HP` });
+          triggerComboFollowup();
+        } else {
+          sfx.shieldBlock();
+          pulseShieldDome(850);
+          spawnFloatingPopup(el.playerPopupAnchor, `🛡️ WARD ${meta.returnLabel || "40"}!`, "text-cyan-300");
+        }
+        await waitMs(680);
+      }
+      // 5. BOSS MODE: Multi-Concept Combo Visualizer (steps through nested blocks + exact impact)
       else if (meta.kind === "combo") {
         const steps = meta.steps || [];
         for (const step of steps) {
-          setCodeLineVisuals({ activeIndices: step.indices });
+          setCodeLineVisuals({
+            activeIndices: step.indices,
+            skippedIndices: step.skippedIndices || []
+          });
           sfx.click();
           showConceptCallout(step.icon, step.label, step.value, step.color || "cyan");
-          await waitMs(560);
+          await waitMs(480);
         }
 
         const hits = meta.hits || 1;
-        const totalDmg = (puzzle.damage || 50) + getComboBonusDamage();
-        const perHit = Math.round(totalDmg / hits);
+        const perHit = Math.round(baseAttackDmg / hits);
 
         for (let h = 1; h <= hits; h++) {
           if (isAttackTurn) {
@@ -2043,264 +2111,282 @@
               damageText: `-${perHit} HP`,
               isFinalHit: h === hits
             });
+            if (h === hits) triggerComboFollowup();
           } else {
             sfx.shieldBlock();
-            pulseShieldDome(480);
-            spawnFloatingPopup(
-              el.playerPopupAnchor,
-              hits > 1 ? `🛡️ Ward ${h}/${hits}` : "🛡️ BLOCKED! 0 DMG",
-              "text-cyan-300"
-            );
+            pulseShieldDome(750);
+            spawnFloatingPopup(el.playerPopupAnchor, "🛡️ OMNI-BLOCKED! 0 DMG", "text-cyan-300");
           }
-          await waitMs(hits > 1 ? 380 : 620);
+          await waitMs(hits > 1 ? 380 : 650);
         }
       }
 
       // Reset line highlights & callout badge cleanly after execution finishes
-      setCodeLineVisuals({ activeIndices: [], skippedIndices: [] });
-      clearConceptCallout();
+      setCodeLineVisuals();
+      el.conceptCalloutAnchor.innerHTML = "";
     }
 
     function animateEnemyHitPlayer(damage) {
-      const speedMult = state.animSpeed === "fast" ? 0.5 : 1;
-      sfx.error();
-      el.enemySprite.classList.remove("animate-idle-delayed");
+      const monster = getCurrentMonster();
+      sfx.enemyHit();
+
+      el.enemySprite.classList.remove("animate-idle-delayed", "animate-enemy-attack");
+      void el.enemySprite.offsetWidth;
       el.enemySprite.classList.add("animate-enemy-attack");
-      launchProjectile("💥", "left");
+
+      launchProjectile(monster.emoji, "left");
 
       setTimeout(() => {
-        el.enemySprite.classList.remove("animate-enemy-attack");
-        el.enemySprite.classList.add("animate-idle-delayed");
-
-        sfx.enemyHit();
+        el.playerSprite.classList.remove("animate-idle", "animate-hit");
+        void el.playerSprite.offsetWidth;
         el.playerSprite.classList.add("animate-hit");
         spawnFloatingPopup(el.playerPopupAnchor, `-${damage} HP`, "text-rose-400");
 
-        setTimeout(() => el.playerSprite.classList.remove("animate-hit"), 500 * speedMult);
-      }, 320 * speedMult);
+        setTimeout(() => {
+          el.enemySprite.classList.remove("animate-enemy-attack");
+          el.enemySprite.classList.add("animate-idle-delayed");
+          el.playerSprite.classList.remove("animate-hit");
+          el.playerSprite.classList.add("animate-idle");
+        }, 480);
+      }, 280);
     }
 
     /**
      * =========================================================================
-     * 8. SMART DIAGNOSTICS & TURN RESOLUTION LOGIC
+     * 7. MISTAKE DIAGNOSTICS & COMBAT TURN RESOLUTION
      * =========================================================================
      */
-    function diagnoseMistake(userLines, puzzle, allowIndent) {
-      const validSolutions = getValidSolutions(puzzle);
-      const matchingOrderSol = validSolutions.find((sol) =>
-        userLines.every((line, idx) => line.text === sol[idx].text)
-      );
+    function diagnoseMistake(lines, puzzle) {
+      const monster = getCurrentMonster();
+      const expected = puzzle.solution;
 
-      if (allowIndent && matchingOrderSol) {
-        const wrongIdx = userLines.findIndex(
-          (line, idx) => line.indent !== matchingOrderSol[idx].indent
-        );
-        const wrongIndentLine = userLines[wrongIdx];
-        const expectedLevel = matchingOrderSol[wrongIdx].indent;
-        const indentDesc =
-          expectedLevel === 0
-            ? "at the left edge (0 indents)"
-            : expectedLevel === 1
-            ? "pushed inward 1 level (····)"
-            : "pushed inward 2 levels (········)";
-        return `Your line order is right, just adjust the spacing! Look at \`${wrongIndentLine.text}\` — it should be ${indentDesc}. Each colon (:) pushes its inner block one level deeper!`;
+      // Check top-to-bottom order first
+      const orderMatches = lines.every((l, idx) => l.text === expected[idx].text);
+      if (!orderMatches) {
+        const firstText = lines[0].text;
+        if (firstText.startsWith("print(") || firstText.startsWith("cast(") || firstText.startsWith("defend(")) {
+          return "You tried to display or cast before setting up your box or shortcut first! Put setup steps at the top.";
+        }
+        if (firstText.startsWith("return ")) {
+          return "`return` belongs inside a `def` shortcut—not at the very top!";
+        }
+        if ((firstText.startsWith("fire_laser") || firstText.startsWith("activate_dome") || firstText.startsWith("block(")) && expected.some((s) => s.text.startsWith("while ") || s.text.startsWith("for "))) {
+          return "Put your setup and repeating loop first so the power builds up before firing at the bottom!";
+        }
+        return "The top-to-bottom order of your steps isn't quite right yet. Check which step needs to happen first!";
       }
 
-      const firstLine = userLines[0].text;
-      if (
-        firstLine.startsWith("print(") ||
-        firstLine.startsWith("return ") ||
-        firstLine.startsWith("cast(") ||
-        firstLine.startsWith("defend(")
-      ) {
-        return `Top-to-Bottom Tip: \`${firstLine}\` was put on line 1! Remember to set up your labeled box or \`def\` shortcut first before trying to show or press it.`;
+      // Order matches, so check indentation on Stages 2–4 and Boss Mode
+      if (monster.allowIndent) {
+        for (let i = 0; i < lines.length; i++) {
+          if (lines[i].indent !== expected[i].indent) {
+            if (expected[i].indent > lines[i].indent) {
+              return `Line ${i + 1} (\`${lines[i].text}\`) belongs inside the block above it—use the ⇥ button to push it inward!`;
+            } else {
+              return `Line ${i + 1} (\`${lines[i].text}\`) is pushed too far inward—use the ⇤ button to bring it left!`;
+            }
+          }
+        }
       }
 
-      const loopIdx = userLines.findIndex(
-        (l) => l.text.startsWith("while ") || l.text.startsWith("for ")
-      );
-      if (
-        loopIdx > 0 &&
-        (firstLine.startsWith("fire_laser(") || firstLine.startsWith("activate_dome("))
-      ) {
-        return `Order Tip: \`${firstLine}\` happens *after* the loop finishes! Put your starting counter and loop first, then keep \`${firstLine}\` at the left edge at the bottom.`;
-      }
-
-      const ifIdx = userLines.findIndex((l) => l.text.startsWith("if "));
-      const elseIdx = userLines.findIndex((l) => l.text.startsWith("else:"));
-      if (ifIdx !== -1 && elseIdx !== -1 && elseIdx < ifIdx) {
-        return "Choice Order Tip: `else:` (otherwise) has to come after `if`! Put your `if` question first, its pushed-in action second, and `else:` after that.";
-      }
-
-      return "Check the step-by-step order from top to bottom—and if a line ends with a colon (:), remember to push the step underneath it inward (····). Need a nudge? Open 📖 Lesson Guide or 💡 Show Hint!";
+      return "Something in your block arrangement doesn't quite match. Try checking the Spellbook Clue!";
     }
 
     async function handleCastSpell() {
       if (state.turnLocked) return;
-
-      state.turnLocked = true;
-      el.castSpellBtn.disabled = true;
-      el.castSpellBtn.classList.add("opacity-50", "cursor-not-allowed");
-      el.resetLinesBtn.disabled = true;
-      el.resetLinesBtn.classList.add("opacity-50", "cursor-not-allowed");
-      syncHintDisplay();
-
-      state.totalCasts++;
       const monster = getCurrentMonster();
       const puzzle = getCurrentPuzzle();
       const isAttackTurn = state.phase === "PLAYER_ATTACK";
 
-      const isCorrect = isPuzzleSolved(state.currentLines, puzzle, monster.allowIndent);
+      state.turnLocked = true;
+      state.totalCasts++;
+      state.hintVisible = false;
+      updateHintBox();
+      el.hintBtn.classList.add("hidden");
+      el.castSpellBtn.disabled = true;
+      el.resetLinesBtn.disabled = true;
+      renderCodeLines();
 
-      state.lastCastSucceeded = isCorrect;
+      const solved = isPuzzleSolved(state.currentLines, puzzle);
 
-      if (isCorrect) {
+      if (solved) {
         state.successfulCasts++;
+        state.lastCastSucceeded = true;
         state.comboStreak++;
-        state.maxComboStreak = Math.max(state.maxComboStreak, state.comboStreak);
+        if (state.comboStreak > state.maxComboStreak) {
+          state.maxComboStreak = state.comboStreak;
+        }
+
         await runConceptExecutionSequence(puzzle, isAttackTurn);
 
         if (isAttackTurn) {
-          const bonusDmg = getComboBonusDamage();
-          const totalAttackDmg = puzzle.damage + bonusDmg;
-          state.enemyHp = Math.max(0, state.enemyHp - totalAttackDmg);
-          state.attackIndex++;
-          updateHpBars();
+          const bonus = getComboBonusDamage();
+          const totalDmg = (puzzle.damage || 50) + bonus;
+          state.enemyHp = Math.max(0, state.enemyHp - totalDmg);
 
-          // Trigger Boss Phase 2 Overclock when Overlord Py-Omega drops <= 80 HP
+          // Mid-battle Overclocked Phase Shift for Overlord Py-Omega at <= 80 HP
           let phaseShiftNote = "";
           if (state.isBossMode && !state.bossEnraged && state.enemyHp > 0 && state.enemyHp <= 80) {
             state.bossEnraged = true;
-            el.enemyName.textContent = `${monster.name} ⚡`;
-            el.enemySprite.textContent = "😈";
-            spawnFloatingPopup(el.enemyPopupAnchor, "⚡ OVERCLOCKED!", "text-purple-300");
-            phaseShiftNote = " ⚠️ Overlord Py-Omega entered OVERCLOCKED Phase (+5 enemy DMG)!";
+            phaseShiftNote = " ⚠️ Overlord Py-Omega entered OVERCLOCKED mode (+5 incoming attack damage)!";
           }
 
+          renderArena();
+
           if (state.enemyHp <= 0) {
-            sfx.victory();
-            if (state.isBossMode) {
-              showFeedback({
-                type: "success",
-                title: "👑 Overlord Py-Omega Defeated!",
-                body: puzzle.lesson,
-                continueLabel: "Claim Grandmaster Crown 👑"
-              });
-            } else {
-              const isFinalBoss = state.monsterIndex === MONSTERS.length - 1;
-              if (isFinalBoss) {
-                state.bossUnlocked = true;
-                saveBossUnlocked();
-                syncTitleBossButton();
-              }
-              showFeedback({
-                type: "success",
-                title: `🎉 ${monster.name} Defeated!`,
-                body: puzzle.lesson,
-                continueLabel: isFinalBoss ? "Claim Victory 🏆" : "Next Stage ➔"
-              });
-            }
-          } else {
-            const dmgHeadline =
-              bonusDmg > 0
-                ? `🔥 Overcharge Hit for ${totalAttackDmg} DMG! (${puzzle.damage} + ${bonusDmg} Combo)`
-                : `⚔️ Spell Hit for ${totalAttackDmg} DMG!`;
-            showFeedback({
+            showFeedbackBanner({
               type: "success",
-              title: dmgHeadline,
-              body: puzzle.lesson + phaseShiftNote,
-              continueLabel: "Defend Enemy Turn ➔"
+              title: `${monster.name} Defeated! (-${totalDmg} DMG)`,
+              body: `${puzzle.lesson}`,
+              buttonText: state.isBossMode
+                ? "Claim Grandmaster Victory 🏆"
+                : state.monsterIndex < MONSTERS.length - 1
+                  ? "Stage Cleared ➔"
+                  : "Claim Victory 🏆"
+            });
+          } else {
+            showFeedbackBanner({
+              type: "success",
+              title: `Direct Hit! Dealt ${totalDmg} DMG${phaseShiftNote}`,
+              body: puzzle.lesson,
+              buttonText: "Enemy Turn ➔"
             });
           }
         } else {
+          // Successful defense block!
           state.blocksLanded++;
-          state.defenseIndex++;
-          el.blocksCounter.textContent = state.blocksLanded;
-          el.telegraphBanner.classList.add("hidden");
-
-          showFeedback({
+          renderArena();
+          showFeedbackBanner({
             type: "success",
-            title: "🛡️ Attack Blocked! (0 DMG Taken)",
+            title: `Attack Blocked! 0 DMG Taken`,
             body: puzzle.lesson,
-            continueLabel: "Your Attack Turn ➔"
+            buttonText: "Your Attack Turn ➔"
           });
         }
       } else {
+        // Mistake made: reset streak and take damage
+        state.lastCastSucceeded = false;
         state.comboStreak = 0;
-        el.comboStreakPill.classList.add("hidden");
-        const diagnostic = diagnoseMistake(state.currentLines, puzzle, monster.allowIndent);
+        const mistakeTip = diagnoseMistake(state.currentLines, puzzle);
 
         if (isAttackTurn) {
-          const backfireDmg = state.isBossMode ? 20 : 15;
-          animateEnemyHitPlayer(backfireDmg);
-          state.playerHp = Math.max(0, state.playerHp - backfireDmg);
-          updateHpBars();
+          const counterDmg = 20;
+          state.playerHp = Math.max(0, state.playerHp - counterDmg);
+          animateEnemyHitPlayer(counterDmg);
+          await waitMs(520);
+          renderArena();
 
-          showFeedback({
-            type: "error",
-            title: `💥 Spell Backfired! (-${backfireDmg} HP)`,
-            body: diagnostic,
-            continueLabel: state.playerHp <= 0 ? "View Summary ➔" : "Try Spell Again ➔"
-          });
+          if (state.playerHp <= 0) {
+            showFeedbackBanner({
+              type: "error",
+              title: `Spell Backfired! (-${counterDmg} HP)`,
+              body: `${mistakeTip} Your HP dropped to 0!`,
+              buttonText: "See Results ➔"
+            });
+          } else {
+            showFeedbackBanner({
+              type: "error",
+              title: `Spell Fizzled! ${monster.name} Counterattacks (-${counterDmg} HP)`,
+              body: mistakeTip,
+              buttonText: "Enemy Turn ➔"
+            });
+          }
         } else {
-          const enragedBonus = state.isBossMode && state.bossEnraged ? 5 : 0;
-          const dmg = puzzle.enemyDamage + enragedBonus;
-          animateEnemyHitPlayer(dmg);
-          state.playerHp = Math.max(0, state.playerHp - dmg);
-          updateHpBars();
-          el.telegraphBanner.classList.add("hidden");
+          const incomingDmg = (puzzle.enemyDamage || 25) + (state.isBossMode && state.bossEnraged ? 5 : 0);
+          state.playerHp = Math.max(0, state.playerHp - incomingDmg);
+          animateEnemyHitPlayer(incomingDmg);
+          await waitMs(520);
+          renderArena();
 
-          showFeedback({
-            type: "error",
-            title: `💥 Shield Failed! Took ${dmg} DMG!`,
-            body: diagnostic,
-            continueLabel: state.playerHp <= 0 ? "View Summary ➔" : "Your Attack Turn ➔"
-          });
+          if (state.playerHp <= 0) {
+            showFeedbackBanner({
+              type: "error",
+              title: `Shield Failed! (-${incomingDmg} HP)`,
+              body: `${mistakeTip} Your HP dropped to 0!`,
+              buttonText: "See Results ➔"
+            });
+          } else {
+            showFeedbackBanner({
+              type: "error",
+              title: `Shield Failed! ${monster.name} Hits for -${incomingDmg} HP`,
+              body: mistakeTip,
+              buttonText: "Your Attack Turn ➔"
+            });
+          }
         }
       }
     }
 
+    function loadTurn() {
+      const puzzle = getCurrentPuzzle();
+      state.turnLocked = false;
+      state.currentLines = scrambleLines(puzzle);
+      state.hintVisible = state.autoHints;
+
+      hideFeedbackBanner();
+      el.hintBtn.classList.remove("hidden");
+      el.castSpellBtn.disabled = false;
+      el.resetLinesBtn.disabled = false;
+
+      renderArena();
+      renderCodeLines();
+      updateHintBox();
+    }
+
     function handleNextTurn() {
-      if (!state.turnLocked) return;
       sfx.click();
 
+      // 1. Check Player Defeat
       if (state.playerHp <= 0) {
         showEndModal(false);
         return;
       }
 
+      // 2. Check Enemy Defeat
       if (state.enemyHp <= 0) {
         if (state.isBossMode) {
           showEndModal(true);
-        } else if (state.monsterIndex < MONSTERS.length - 1) {
-          showStageTransitionModal();
+          return;
+        }
+
+        const defeatedMonster = MONSTERS[state.monsterIndex];
+        if (state.monsterIndex < MONSTERS.length - 1) {
+          const nextMonster = MONSTERS[state.monsterIndex + 1];
+          // Heal +30 HP between stages
+          state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 30);
+          showStageTransitionModal(defeatedMonster, nextMonster);
         } else {
+          // Defeated Stage 4 Function Dragon -> Unlock Secret Boss Mode!
+          state.bossUnlocked = true;
+          saveBossUnlocked();
+          updateTitleScreenButtons();
           showEndModal(true);
         }
         return;
       }
 
-      if (state.phase === "PLAYER_ATTACK") {
-        if (state.lastCastSucceeded) {
-          state.phase = "ENEMY_DEFEND";
+      // 3. Advance puzzle index on successful solve and alternate combat phase
+      if (state.lastCastSucceeded) {
+        if (state.phase === "PLAYER_ATTACK") {
+          state.attackIndex++;
+        } else {
+          state.defenseIndex++;
         }
-      } else {
-        state.phase = "PLAYER_ATTACK";
-        state.turnsTaken++;
       }
 
+      state.phase = state.phase === "PLAYER_ATTACK" ? "ENEMY_DEFEND" : "PLAYER_ATTACK";
+      state.turnsTaken++;
       loadTurn();
     }
 
     /**
      * =========================================================================
-     * 9. STORY INTRO, LESSON GUIDES, TRANSITIONS & SETTINGS MODALS
+     * 8. MODALS (STORY PROLOGUE, LESSONS, TRANSITIONS, MAP, SETTINGS, END)
      * =========================================================================
      */
-    function openModal(htmlContent, allowBackdropDismiss = false) {
-      el.modalCard.innerHTML = htmlContent;
+    function openModal(html) {
+      el.modalCard.innerHTML = html;
       el.modalBackdrop.classList.remove("hidden");
-      el.modalBackdrop.dataset.dismissible = allowBackdropDismiss ? "true" : "false";
     }
 
     function closeModal() {
@@ -2311,105 +2397,109 @@
       openModal(`
         <div class="text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-3">
-            <span>📜 Prologue • The Kingdom of Pythoria</span>
+            <span>📜 Chapter 1 • The Kingdom of Pythoria</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
             The Great Code Scroll Was Scrambled!
           </h2>
-          <div class="p-4 rounded-2xl arena-bg border border-slate-800 flex items-center justify-around mb-4">
-            <span class="text-4xl animate-idle">🧙‍♂️</span>
-            <span class="text-2xl">📜✨</span>
-            <span class="text-4xl animate-idle-delayed">🐉</span>
+          <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3 mb-5">
+            <p>
+              Four mischievous Bug Monsters have scrambled the <strong class="text-cyan-300">Great Code Scroll</strong>, causing magic spells across Pythoria to misfire!
+            </p>
+            <p>
+              As the <strong class="text-amber-300">Code Knight 🧙‍♂️</strong>, you will learn Python's core building blocks one stage at a time—arranging lines to cast attacks on your turn and raising shields when monsters strike back.
+            </p>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-            Four mischievous Bug Monsters have scrambled the ancient spells of Pythoria! Without spells in the right order, the kingdom's defenses are wide open.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-            As the new <strong class="text-cyan-300">Code Knight</strong>, you don't need any prior coding knowledge—you'll learn one simple Python building block per stage to restore every spell and defeat all four monsters!
-          </p>
           <button
             id="story-continue-btn"
             type="button"
             class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition cursor-pointer"
           >
-            📖 Read Stage 1 Guide ➔
+            Begin Stage 1 Lesson ➔
           </button>
         </div>
-      `, false);
+      `);
 
       document.getElementById("story-continue-btn").addEventListener("click", () => {
         sfx.click();
-        showLessonModal(0, false);
+        enterBattleView();
+        loadTurn();
+        showLessonModal(getCurrentMonster());
       });
     }
 
-    function showLessonModal(stageIdx, isFromGuideBtn = false) {
-      const monster = state.isBossMode ? SECRET_BOSS : MONSTERS[stageIdx];
-      const lesson = monster.lessonModal;
+    function showLessonModal(monster) {
+      const guide = monster.lessonModal;
+      const bulletsHtml = guide.bullets
+        .map((item) => `<li class="leading-relaxed">${item}</li>`)
+        .join("");
+
+      const highlightedExample = guide.exampleCode
+        .split("\n")
+        .map((rawLine) => {
+          const dotsMatch = rawLine.match(/^(····)+/);
+          const dots = dotsMatch ? `<span class="text-cyan-500/50">${dotsMatch[0]}</span>` : "";
+          const codePart = dotsMatch ? rawLine.slice(dotsMatch[0].length) : rawLine;
+          return `<div>${dots}${highlightPython(codePart)}</div>`;
+        })
+        .join("");
 
       openModal(`
         <div class="text-left">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-bold uppercase tracking-wider">
-              ${lesson.badge}
+            <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-bold">
+              ${guide.badge}
             </span>
             <span class="text-2xl">${monster.emoji}</span>
           </div>
 
-          <h2 class="text-lg sm:text-2xl font-extrabold text-white mb-2">
-            ${lesson.title}
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mb-2.5">
+            ${guide.title}
           </h2>
 
-          <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-100 leading-relaxed mb-4">
-            <strong class="text-amber-300">💡 Real-World Idea:</strong> ${lesson.analogy}
+          <div class="p-3.5 rounded-xl bg-indigo-950/60 border border-indigo-500/30 text-xs sm:text-sm text-indigo-100 leading-relaxed mb-4">
+            <strong class="text-indigo-300">💡 Everyday Analogy:</strong> ${guide.analogy}
           </div>
 
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
-            ${lesson.bullets.map((b) => `<li class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">${b}</li>`).join("")}
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 mb-4">
+            ${bulletsHtml}
           </ul>
 
-          <div class="mb-5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Example Python Snippet</div>
-            <pre class="font-code text-xs sm:text-sm p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-300 overflow-x-auto leading-relaxed">${lesson.exampleCode}</pre>
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-code text-xs sm:text-sm text-slate-100 mb-5 overflow-x-auto leading-relaxed">
+            <div class="text-[10px] uppercase tracking-wider text-slate-500 font-sans font-bold mb-1.5">Example Python Snippet</div>
+            ${highlightedExample}
           </div>
 
           <button
-            id="lesson-ready-btn"
+            id="close-lesson-btn"
             type="button"
-            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition cursor-pointer"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition cursor-pointer"
           >
-            ${isFromGuideBtn ? "Back to Battle ⚔️" : `Battle ${monster.name}! ⚔️`}
+            Got It — Enter Battle! ⚔️
           </button>
         </div>
-      `, isFromGuideBtn);
+      `);
 
-      document.getElementById("lesson-ready-btn").addEventListener("click", () => {
+      document.getElementById("close-lesson-btn").addEventListener("click", () => {
         sfx.click();
         closeModal();
-        if (!isFromGuideBtn) {
-          loadTurn();
-        }
       });
     }
 
-    function showStageTransitionModal() {
-      const defeatedMonster = getCurrentMonster();
-      const nextStageIdx = state.monsterIndex + 1;
-      const nextMonster = MONSTERS[nextStageIdx];
-      const healAmount = 30;
-      state.playerHp = Math.min(state.playerMaxHp, state.playerHp + healAmount);
-
-      const progressPills = MONSTERS.map((m, idx) => {
-        const done = idx <= state.monsterIndex;
-        const next = idx === nextStageIdx;
+    function showStageTransitionModal(defeatedMonster, nextMonster) {
+      sfx.victory();
+      const completedCount = state.monsterIndex + 1;
+      const progressDots = MONSTERS.map((m, idx) => {
+        const done = idx < completedCount;
+        const next = idx === completedCount;
         return `
-          <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="flex flex-col items-center gap-1 flex-1">
             <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg border ${
               done
                 ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
                 : next
-                ? "bg-cyan-500/20 border-cyan-400 text-cyan-200 animate-pulse"
-                : "bg-slate-950 border-slate-800 text-slate-500"
+                  ? "bg-cyan-500/20 border-cyan-400 text-cyan-300 animate-pulse"
+                  : "bg-slate-950 border-slate-800 opacity-50"
             }">
               ${done ? "✅" : m.emoji}
             </div>
@@ -2422,27 +2512,24 @@
 
       openModal(`
         <div class="text-center">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
-            <span>🏆 Stage ${state.monsterIndex + 1} Cleared!</span>
+          <div class="text-5xl mb-2">🎉</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+            Stage ${completedCount} Cleared!
           </div>
           <h2 class="text-2xl font-extrabold text-white mb-2">
             ${defeatedMonster.name} Vanquished!
           </h2>
           <p class="text-xs sm:text-sm text-emerald-300 font-semibold mb-4">
-            💚 Recovered +${healAmount} HP (Current HP: ${state.playerHp}/${state.playerMaxHp})
+            💚 Recovered +30 HP (Now at ${state.playerHp}/${state.playerMaxHp} HP)
           </p>
 
-          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950/80 border border-slate-800 mb-4">
-            ${progressPills}
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-950/90 border border-slate-800 mb-4">
+            ${progressDots}
           </div>
 
-          <div class="text-left p-3.5 rounded-xl bg-cyan-950/50 border border-cyan-500/30 mb-5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-1">
-              🧠 What You Just Learned
-            </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              ${defeatedMonster.stageTakeaway}
-            </p>
+          <div class="text-left p-3.5 rounded-xl bg-cyan-950/50 border border-cyan-500/30 text-xs sm:text-sm text-cyan-100 leading-relaxed mb-5">
+            <div class="font-extrabold text-cyan-300 mb-1">🧠 What You Just Learned:</div>
+            ${defeatedMonster.stageTakeaway}
           </div>
 
           <button
@@ -2450,130 +2537,123 @@
             type="button"
             class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition cursor-pointer"
           >
-            Continue to Stage ${nextStageIdx + 1}: ${nextMonster.name} ➔
+            Continue to Stage ${completedCount + 1}: ${nextMonster.name} ➔
           </button>
         </div>
-      `, false);
+      `);
 
       document.getElementById("advance-stage-btn").addEventListener("click", () => {
         sfx.click();
-        state.monsterIndex = nextStageIdx;
+        state.monsterIndex++;
         state.enemyHp = MONSTERS[state.monsterIndex].maxHp;
         state.phase = "PLAYER_ATTACK";
-        state.turnsTaken = 1;
-        initStagePuzzleOrder(state.monsterIndex);
-        updateHpBars();
-        showLessonModal(state.monsterIndex, false);
+        initStagePuzzleOrder();
+        loadTurn();
+        showLessonModal(getCurrentMonster());
       });
     }
 
     function showCurriculumModal() {
-      const stageCards = MONSTERS.map((m, idx) => {
+      const listHtml = MONSTERS.map((m, idx) => {
         const isCurrent = !state.isBossMode && idx === state.monsterIndex;
+        const isCleared = !state.isBossMode && idx < state.monsterIndex;
         return `
           <button
             type="button"
             data-jump-stage="${idx}"
-            class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${
+            class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
               isCurrent
-                ? "bg-cyan-500/15 border-cyan-400/60"
-                : "bg-slate-950/80 hover:bg-slate-800/80 border-slate-800"
+                ? "bg-cyan-950/50 border-cyan-500/60"
+                : isCleared
+                  ? "bg-emerald-950/30 border-emerald-500/30 hover:border-emerald-400/60"
+                  : "bg-slate-950/70 border-slate-800 hover:border-slate-700"
             }"
           >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0">${m.emoji}</span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                  <span>Stage ${idx + 1}: ${m.name}</span>
-                  ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/25 text-cyan-300">Current</span>' : ""}
-                </div>
-                <div class="text-xs text-slate-400 truncate">${m.topic}</div>
+            <div class="text-3xl">${m.emoji}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-white">Stage ${idx + 1}: ${m.name}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isCurrent
+                    ? "bg-cyan-500/20 text-cyan-300"
+                    : isCleared
+                      ? "bg-emerald-500/20 text-emerald-300"
+                      : "bg-slate-800 text-slate-400"
+                }">
+                  ${isCurrent ? "Current" : isCleared ? "Cleared ✓" : "Play Stage"}
+                </span>
               </div>
+              <div class="text-xs font-semibold text-amber-300 mt-0.5">${m.topic}</div>
+              <p class="text-xs text-slate-400 mt-1">${m.description}</p>
             </div>
-            <span class="text-xs font-bold text-cyan-400 shrink-0">Play ➔</span>
           </button>
         `;
       }).join("");
 
-      const bossCard = state.bossUnlocked
-        ? `
-          <button
-            type="button"
-            id="map-boss-btn"
-            class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${
-              state.isBossMode
-                ? "bg-purple-500/20 border-purple-400"
-                : "bg-gradient-to-r from-purple-950/80 to-amber-950/60 hover:from-purple-900/80 hover:to-amber-900/60 border-purple-500/50"
-            }"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0">👾</span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-2">
-                  <span>EXTRA HARD: ${SECRET_BOSS.name}</span>
-                  ${state.isBossMode ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200">Current</span>' : ""}
-                </div>
-                <div class="text-xs text-purple-200/80 truncate">${SECRET_BOSS.topic}</div>
-              </div>
+      const bossCardHtml = `
+        <button
+          type="button"
+          id="jump-boss-btn"
+          class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+            state.isBossMode
+              ? "bg-purple-950/60 border-purple-400/70"
+              : "bg-gradient-to-r from-purple-950/50 to-amber-950/40 border-purple-500/40 hover:border-purple-400"
+          }"
+        >
+          <div class="text-3xl">👾</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-white">Extra Hard Boss: ${SECRET_BOSS.name}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-200 border border-purple-400/40">
+                ${state.isBossMode ? "Active" : "Bonus Duel"}
+              </span>
             </div>
-            <span class="text-xs font-extrabold text-amber-300 shrink-0">Challenge ➔</span>
-          </button>
-        `
-        : `
-          <div class="w-full text-left p-3.5 rounded-xl border border-slate-800/80 bg-slate-950/40 flex items-center justify-between gap-3 opacity-65">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="text-2xl shrink-0">🔒</span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-slate-400">Extra Hard Boss Mode</div>
-                <div class="text-xs text-slate-500 truncate">Defeat Stage 4 (Function Dragon) to unlock!</div>
-              </div>
-            </div>
+            <div class="text-xs font-semibold text-fuchsia-300 mt-0.5">${SECRET_BOSS.topic}</div>
+            <p class="text-xs text-slate-300 mt-1">${SECRET_BOSS.description}</p>
           </div>
-        `;
+        </button>
+      `;
 
       openModal(`
         <div class="text-left">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-lg sm:text-xl font-extrabold text-white">🗺️ PyQuest Stage Map</h2>
-            <button id="close-map-btn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 cursor-pointer">✕</button>
+            <h2 class="text-lg font-extrabold text-white">🗺️ PyQuest Learning Roadmap</h2>
+            <button id="close-modal-x" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
           </div>
-          <p class="text-xs text-slate-400 mb-4">Select any stage below to jump directly to its lesson and battle:</p>
-          <div class="space-y-2.5 mb-4">
-            ${stageCards}
-            ${bossCard}
+          <p class="text-xs text-slate-400 mb-3">Click any stage to jump straight to its lesson and battle:</p>
+          <div class="flex flex-col gap-2.5 mb-5 max-h-[60vh] overflow-y-auto pr-1">
+            ${listHtml}
+            ${bossCardHtml}
           </div>
+          <button id="close-modal-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition cursor-pointer">
+            Resume Current Battle
+          </button>
         </div>
-      `, true);
+      `);
 
-      document.getElementById("close-map-btn").addEventListener("click", () => {
-        sfx.click();
-        closeModal();
-      });
-
-      const mapBossBtn = document.getElementById("map-boss-btn");
-      if (mapBossBtn) {
-        mapBossBtn.addEventListener("click", () => {
-          sfx.click();
-          startBossMode();
-        });
-      }
-
-      el.modalCard.querySelectorAll("[data-jump-stage]").forEach((btn) => {
+      document.querySelectorAll("[data-jump-stage]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetIdx = Number(btn.dataset.jumpStage);
+          const idx = Number(btn.getAttribute("data-jump-stage"));
           sfx.click();
           state.isBossMode = false;
           state.bossEnraged = false;
-          state.comboStreak = 0;
-          state.monsterIndex = targetIdx;
-          state.playerHp = state.playerMaxHp;
-          state.enemyHp = MONSTERS[targetIdx].maxHp;
+          state.monsterIndex = idx;
+          state.enemyHp = MONSTERS[idx].maxHp;
+          state.playerHp = Math.max(state.playerHp, 100);
           state.phase = "PLAYER_ATTACK";
-          state.turnsTaken = 1;
-          initStagePuzzleOrder(targetIdx);
-          showLessonModal(targetIdx, false);
+          initStagePuzzleOrder();
+          loadTurn();
+          showLessonModal(getCurrentMonster());
         });
       });
+
+      document.getElementById("jump-boss-btn").addEventListener("click", () => {
+        sfx.click();
+        startBossBattle();
+      });
+
+      document.getElementById("close-modal-x").addEventListener("click", closeModal);
+      document.getElementById("close-modal-btn").addEventListener("click", closeModal);
     }
 
     function showSettingsModal() {
@@ -2581,214 +2661,207 @@
         <div class="text-left">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg sm:text-xl font-extrabold text-white">⚙️ Game Settings</h2>
-            <button id="close-settings-btn" type="button" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 cursor-pointer">✕</button>
+            <button id="close-settings-x" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2 cursor-pointer">✕</button>
           </div>
 
-          <div class="space-y-3 mb-5">
-            <!-- Sound Effects -->
-            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+          <div class="space-y-3 mb-6">
+            <!-- Sound Effects Toggle -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800">
               <div>
                 <div class="text-sm font-bold text-white">🔊 Retro Sound Effects</div>
-                <div class="text-xs text-slate-400">Synthesized attack, shield, and victory sounds</div>
+                <div class="text-xs text-slate-400">Synthesized battle beeps and spell chimes</div>
               </div>
               <button
-                id="setting-sound-toggle"
+                id="toggle-sfx-setting"
                 type="button"
-                class="px-3.5 py-1.5 rounded-lg font-bold text-xs border transition cursor-pointer ${
+                class="px-3.5 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer ${
                   !sfx.muted
-                    ? "bg-emerald-500/20 border-emerald-400 text-emerald-300"
-                    : "bg-slate-800 border-slate-700 text-slate-400"
+                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                    : "bg-slate-800 text-slate-400 border border-slate-700"
                 }"
               >
                 ${!sfx.muted ? "ON" : "OFF"}
               </button>
             </div>
 
-            <!-- Auto-Show Hints -->
-            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+            <!-- Auto-Hints Toggle -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800">
               <div>
-                <div class="text-sm font-bold text-white">💡 Auto-Show Hints</div>
-                <div class="text-xs text-slate-400">Automatically open the Spellbook Clue on each turn</div>
+                <div class="text-sm font-bold text-white">💡 Auto-Show Spellbook Clues</div>
+                <div class="text-xs text-slate-400">Automatically display the clue box at the start of every turn</div>
               </div>
               <button
-                id="setting-hints-toggle"
+                id="toggle-hints-setting"
                 type="button"
-                class="px-3.5 py-1.5 rounded-lg font-bold text-xs border transition cursor-pointer ${
+                class="px-3.5 py-1.5 rounded-lg font-bold text-xs transition cursor-pointer ${
                   state.autoHints
-                    ? "bg-cyan-500/20 border-cyan-400 text-cyan-300"
-                    : "bg-slate-800 border-slate-700 text-slate-400"
+                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                    : "bg-slate-800 text-slate-400 border border-slate-700"
                 }"
               >
                 ${state.autoHints ? "ON" : "OFF"}
               </button>
             </div>
 
-            <!-- Animation Speed -->
-            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+            <!-- Battle Animation Speed -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border border-slate-800">
               <div>
                 <div class="text-sm font-bold text-white">⚡ Battle Animation Speed</div>
-                <div class="text-xs text-slate-400">Adjust live code execution &amp; attack pacing</div>
+                <div class="text-xs text-slate-400">Adjust step-by-step code visualizer pacing</div>
               </div>
               <button
-                id="setting-speed-toggle"
+                id="toggle-speed-setting"
                 type="button"
-                class="px-3.5 py-1.5 rounded-lg font-bold text-xs border bg-indigo-500/20 border-indigo-400 text-indigo-300 transition cursor-pointer"
+                class="px-3.5 py-1.5 rounded-lg font-bold text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition cursor-pointer"
               >
-                ${state.animSpeed === "fast" ? "Fast (2x)" : "Normal (1x)"}
+                ${state.animSpeed === "fast" ? "Fast" : "Normal"}
               </button>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex flex-col gap-2.5">
             <button
-              id="done-settings-btn"
+              id="save-settings-btn"
               type="button"
-              class="flex-1 py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition cursor-pointer"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm transition cursor-pointer"
             >
               Done
             </button>
             ${
               state.inBattle
-                ? `<button
-                    id="return-title-btn"
-                    type="button"
-                    class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-rose-300 border border-slate-700 hover:border-rose-500/40 font-bold text-sm transition cursor-pointer"
-                  >
-                    Return to Title
-                  </button>`
+                ? `<button id="quit-to-title-btn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950/70 text-rose-300 border border-slate-700 hover:border-rose-500/40 font-bold text-xs transition cursor-pointer">
+                    Return to Title Screen
+                   </button>`
                 : ""
             }
           </div>
         </div>
-      `, true);
+      `);
 
-      document.getElementById("close-settings-btn").addEventListener("click", () => {
-        sfx.click();
-        closeModal();
-      });
-      document.getElementById("done-settings-btn").addEventListener("click", () => {
-        sfx.click();
-        closeModal();
-      });
-
-      document.getElementById("setting-sound-toggle").addEventListener("click", () => {
+      document.getElementById("toggle-sfx-setting").addEventListener("click", () => {
         sfx.muted = !sfx.muted;
         el.soundIcon.textContent = sfx.muted ? "🔇" : "🔊";
         sfx.click();
         showSettingsModal();
       });
 
-      document.getElementById("setting-hints-toggle").addEventListener("click", () => {
+      document.getElementById("toggle-hints-setting").addEventListener("click", () => {
         state.autoHints = !state.autoHints;
         if (state.inBattle && !state.turnLocked) {
           state.hintVisible = state.autoHints;
-          syncHintDisplay();
+          updateHintBox();
         }
         sfx.click();
         showSettingsModal();
       });
 
-      document.getElementById("setting-speed-toggle").addEventListener("click", () => {
+      document.getElementById("toggle-speed-setting").addEventListener("click", () => {
         state.animSpeed = state.animSpeed === "normal" ? "fast" : "normal";
         sfx.click();
         showSettingsModal();
       });
 
-      const returnTitleBtn = document.getElementById("return-title-btn");
-      if (returnTitleBtn) {
-        returnTitleBtn.addEventListener("click", () => {
+      document.getElementById("close-settings-x").addEventListener("click", closeModal);
+      document.getElementById("save-settings-btn").addEventListener("click", () => {
+        sfx.click();
+        closeModal();
+      });
+
+      const quitBtn = document.getElementById("quit-to-title-btn");
+      if (quitBtn) {
+        quitBtn.addEventListener("click", () => {
           sfx.click();
-          closeModal();
-          returnToTitleScreen();
+          showTitleScreen();
         });
       }
     }
 
     function showEndModal(isVictory) {
-      const accuracy =
-        state.totalCasts > 0 ? Math.round((state.successfulCasts / state.totalCasts) * 100) : 100;
+      const accuracy = state.totalCasts > 0
+        ? Math.round((state.successfulCasts / state.totalCasts) * 100)
+        : 100;
 
-      const isBossVictory = isVictory && state.isBossMode;
-      const headline = isBossVictory
-        ? "Grandmaster of Pythoria!"
-        : isVictory
-        ? "Kingdom of Pythoria Saved!"
-        : "Out of Health!";
-      const subtitle = isBossVictory
-        ? "Incredible! You conquered Overlord Py-Omega in Extra Hard Mode by combining variables, conditionals, loops, and nested functions!"
-        : isVictory
-        ? "You defeated all four Bug Monsters! Ready for the ultimate test? Challenge Secret Boss Overlord Py-Omega in Extra Hard Mode!"
-        : "Every great programmer hits bugs along the way. Jump back in and try again!";
-
-      openModal(`
-        <div class="text-center">
-          <div class="text-5xl mb-3">${isBossVictory ? "👑" : isVictory ? "🏆" : "💀"}</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-            ${headline}
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-            ${subtitle}
-          </p>
-
-          <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 mb-5">
-            <div>
-              <div class="text-[11px] text-slate-400">Accuracy</div>
-              <div class="font-code text-base sm:text-lg font-extrabold text-cyan-300">${accuracy}%</div>
+      if (isVictory) {
+        sfx.victory();
+        const isBossVictory = state.isBossMode;
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl mb-3">${isBossVictory ? "👑" : "🏆"}</div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">
+              ${isBossVictory ? "Overlord Py-Omega Defeated!" : "Great Code Scroll Restored!"}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
+              ${
+                isBossVictory
+                  ? "Incredible! You combined variables, conditionals, loops, and 2-level nested functions to conquer PyQuest's Extra Hard Boss!"
+                  : "You conquered all 4 Bug Monsters and mastered Python variables, conditionals, loops, and functions!"
+              }
+            </p>
+            <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[11px] text-slate-400">Turns</div>
+                <div class="font-code font-bold text-cyan-400 text-base mt-0.5">${state.turnsTaken}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[11px] text-slate-400">Accuracy</div>
+                <div class="font-code font-bold text-emerald-400 text-base mt-0.5">${accuracy}%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <div class="text-[11px] text-slate-400">Best Streak</div>
+                <div class="font-code font-bold text-amber-400 text-base mt-0.5">${state.maxComboStreak}</div>
+              </div>
             </div>
-            <div>
-              <div class="text-[11px] text-slate-400">Max Streak</div>
-              <div class="font-code text-base sm:text-lg font-extrabold text-emerald-300">🔥 ${state.maxComboStreak}</div>
-            </div>
-            <div>
-              <div class="text-[11px] text-slate-400">${state.isBossMode ? "Mode" : "Stage Reached"}</div>
-              <div class="font-code text-base sm:text-lg font-extrabold text-amber-300">${state.isBossMode ? "BOSS" : `${state.monsterIndex + 1}/4`}</div>
+            <div class="flex flex-col gap-2.5">
+              ${
+                !isBossVictory
+                  ? `<button id="unlock-boss-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-amber-500 hover:from-fuchsia-500 hover:to-amber-400 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-purple-500/30 transition cursor-pointer">
+                      👾 Secret Boss Unlocked: Fight Overlord Py-Omega!
+                     </button>`
+                  : `<button id="replay-boss-btn" type="button" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-amber-500 hover:from-fuchsia-500 hover:to-amber-400 text-white font-extrabold text-sm transition cursor-pointer">
+                      👾 Rematch Overlord Py-Omega
+                     </button>`
+              }
+              <button id="play-again-btn" type="button" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+                Play Campaign Again ↻
+              </button>
+              <button id="end-title-btn" type="button" class="w-full py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">
+                Return to Title Screen
+              </button>
             </div>
           </div>
+        `);
 
-          ${
-            isVictory && !state.isBossMode
-              ? `<button
-                  id="unlock-boss-battle-btn"
-                  type="button"
-                  class="w-full mb-3 py-3.5 px-5 rounded-xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-amber-500 hover:from-fuchsia-500 hover:to-amber-400 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-purple-500/30 transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>👾 Challenge Extra Hard Boss: Overlord Py-Omega ➔</span>
-                </button>`
-              : ""
-          }
-
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <button
-              id="play-again-btn"
-              type="button"
-              class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition cursor-pointer"
-            >
-              ${state.isBossMode ? "🔄 Rematch Boss" : "🔄 Play Again"}
-            </button>
-            <button
-              id="end-title-btn"
-              type="button"
-              class="py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition cursor-pointer"
-            >
-              Title Screen
-            </button>
+        const bossBtn = document.getElementById("unlock-boss-btn") || document.getElementById("replay-boss-btn");
+        if (bossBtn) {
+          bossBtn.addEventListener("click", () => {
+            sfx.click();
+            startBossBattle();
+          });
+        }
+      } else {
+        openModal(`
+          <div class="text-center">
+            <div class="text-5xl mb-3">💀</div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">Code Knight Fainted!</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed">
+              The Bug Monsters overwhelmed your defenses—review the Lesson Guide and try again!
+            </p>
+            <div class="flex flex-col gap-2.5">
+              <button id="play-again-btn" type="button" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+                ${state.isBossMode ? "Retry Boss Battle ↻" : "Try Again ↻"}
+              </button>
+              <button id="end-title-btn" type="button" class="w-full py-2.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer">
+                Return to Title Screen
+              </button>
+            </div>
           </div>
-        </div>
-      `, false);
-
-      const bossBtn = document.getElementById("unlock-boss-battle-btn");
-      if (bossBtn) {
-        bossBtn.addEventListener("click", () => {
-          sfx.click();
-          startBossMode();
-        });
+        `);
       }
 
       document.getElementById("play-again-btn").addEventListener("click", () => {
         sfx.click();
-        closeModal();
-        if (state.isBossMode) {
-          startBossMode();
+        if (!isVictory && state.isBossMode) {
+          startBossBattle();
         } else {
           startNewGame(false);
         }
@@ -2796,60 +2869,16 @@
 
       document.getElementById("end-title-btn").addEventListener("click", () => {
         sfx.click();
-        closeModal();
-        returnToTitleScreen();
+        showTitleScreen();
       });
     }
 
-    /**
-     * =========================================================================
-     * 10. SCREEN NAVIGATION & EVENT LISTENERS
-     * =========================================================================
-     */
-    function syncTitleBossButton() {
-      if (state.bossUnlocked) {
-        el.titleBossBtn.classList.remove("hidden");
-      } else {
-        el.titleBossBtn.classList.add("hidden");
-      }
-    }
-
-    function startBossMode() {
-      state.inBattle = true;
-      state.isBossMode = true;
-      state.bossUnlocked = true;
-      saveBossUnlocked();
-      syncTitleBossButton();
-
-      state.bossEnraged = false;
-      state.comboStreak = 0;
-      state.maxComboStreak = 0;
-      state.playerHp = state.playerMaxHp;
-      state.enemyHp = SECRET_BOSS.maxHp;
-      state.phase = "PLAYER_ATTACK";
-      state.turnsTaken = 1;
-      state.blocksLanded = 0;
-      state.totalCasts = 0;
-      state.successfulCasts = 0;
-      state.lastCastSucceeded = true;
-
-      initStagePuzzleOrder();
-      updateHpBars();
-
-      el.titleScreen.classList.add("hidden");
-      el.gameHeader.classList.remove("hidden");
-      el.mainGame.classList.remove("hidden");
-
-      showLessonModal(0, false);
-    }
-
-    function startNewGame(showPrologue = true) {
-      state.inBattle = true;
+    function startNewGame(showIntroStory = true) {
       state.isBossMode = false;
       state.bossEnraged = false;
       state.comboStreak = 0;
       state.maxComboStreak = 0;
-      state.playerHp = state.playerMaxHp;
+      state.playerHp = 100;
       state.monsterIndex = 0;
       state.enemyHp = MONSTERS[0].maxHp;
       state.phase = "PLAYER_ATTACK";
@@ -2858,40 +2887,52 @@
       state.totalCasts = 0;
       state.successfulCasts = 0;
       state.lastCastSucceeded = true;
+      initStagePuzzleOrder();
 
-      initStagePuzzleOrder(0);
-      updateHpBars();
-
-      el.titleScreen.classList.add("hidden");
-      el.gameHeader.classList.remove("hidden");
-      el.mainGame.classList.remove("hidden");
-
-      if (showPrologue) {
+      if (showIntroStory) {
         showStoryModal();
       } else {
-        showLessonModal(0, false);
+        enterBattleView();
+        loadTurn();
+        showLessonModal(getCurrentMonster());
       }
     }
 
-    function returnToTitleScreen() {
-      state.inBattle = false;
-      syncTitleBossButton();
-      el.gameHeader.classList.add("hidden");
-      el.mainGame.classList.add("hidden");
-      el.titleScreen.classList.remove("hidden");
+    function startBossBattle() {
+      state.isBossMode = true;
+      state.bossEnraged = false;
+      state.comboStreak = 0;
+      state.maxComboStreak = 0;
+      state.playerHp = 120;
+      state.playerMaxHp = 120;
+      state.enemyHp = SECRET_BOSS.maxHp;
+      state.phase = "PLAYER_ATTACK";
+      state.turnsTaken = 1;
+      state.blocksLanded = 0;
+      state.totalCasts = 0;
+      state.successfulCasts = 0;
+      state.lastCastSucceeded = true;
+      initStagePuzzleOrder();
+
+      enterBattleView();
+      loadTurn();
+      showLessonModal(SECRET_BOSS);
     }
 
-    syncTitleBossButton();
-
-    // Title Screen & Header Buttons
+    /**
+     * =========================================================================
+     * 9. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
     el.startGameBtn.addEventListener("click", () => {
       sfx.click();
+      state.playerMaxHp = 100;
       startNewGame(true);
     });
 
     el.titleBossBtn.addEventListener("click", () => {
       sfx.click();
-      startBossMode();
+      startBossBattle();
     });
 
     el.titleSettingsBtn.addEventListener("click", () => {
@@ -2899,14 +2940,26 @@
       showSettingsModal();
     });
 
-    el.settingsBtn.addEventListener("click", () => {
+    el.castSpellBtn.addEventListener("click", handleCastSpell);
+    el.nextTurnBtn.addEventListener("click", handleNextTurn);
+
+    el.resetLinesBtn.addEventListener("click", () => {
+      if (state.turnLocked) return;
       sfx.click();
-      showSettingsModal();
+      state.currentLines = scrambleLines(getCurrentPuzzle());
+      renderCodeLines();
+    });
+
+    el.hintBtn.addEventListener("click", () => {
+      if (state.turnLocked) return;
+      sfx.click();
+      state.hintVisible = !state.hintVisible;
+      updateHintBox();
     });
 
     el.lessonGuideBtn.addEventListener("click", () => {
       sfx.click();
-      showLessonModal(state.monsterIndex, true);
+      showLessonModal(getCurrentMonster());
     });
 
     el.curriculumBtn.addEventListener("click", () => {
@@ -2914,38 +2967,20 @@
       showCurriculumModal();
     });
 
+    el.settingsBtn.addEventListener("click", () => {
+      sfx.click();
+      showSettingsModal();
+    });
+
     el.soundToggleBtn.addEventListener("click", () => {
       sfx.muted = !sfx.muted;
       el.soundIcon.textContent = sfx.muted ? "🔇" : "🔊";
-      sfx.click();
+      if (!sfx.muted) sfx.click();
     });
 
-    // Editor & Combat Controls
-    el.hintBtn.addEventListener("click", () => {
-      if (state.turnLocked) return;
-      state.hintVisible = !state.hintVisible;
-      sfx.click();
-      syncHintDisplay();
-    });
-
-    el.resetLinesBtn.addEventListener("click", () => {
-      if (state.turnLocked) return;
-      const monster = getCurrentMonster();
-      const puzzle = getCurrentPuzzle();
-      state.currentLines = scrambleLines(puzzle, monster.allowIndent);
-      sfx.click();
-      renderCodeLines();
-    });
-
-    el.castSpellBtn.addEventListener("click", handleCastSpell);
-    el.nextTurnBtn.addEventListener("click", handleNextTurn);
-
-    // Allow clicking outside dismissible modals (like Settings / Stage Map) to close
-    el.modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === el.modalBackdrop && el.modalBackdrop.dataset.dismissible === "true") {
-        sfx.click();
-        closeModal();
-      }
+    // Boot directly onto the Title Screen
+    window.addEventListener("DOMContentLoaded", () => {
+      updateTitleScreenButtons();
     });
   </script>
 </body>
